@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8edf0">
+<meta property="og:title" content="إلى سمائي | من وضاح ♥">
+<meta property="og:description" content="رسالة صغيرة إلى سمائي، بكل الحب.">
+<title>إلى سمائي | وضاح ♥</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 8%,#fff 0,#fff9fa 34%,#f0dfe2 100%);color:#704b55;font-family:Tahoma,"Segoe UI",sans-serif;overflow-x:hidden}
+.glow{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(75px);opacity:.28;pointer-events:none;background:#e5b5c1}.g1{top:-150px;right:-110px}.g2{bottom:-160px;left:-100px;background:#e8c9c9}
+.shell{width:min(480px,100%);text-align:center;position:relative;z-index:1}
+.panel{background:#fffdfbdc;border:1px solid #fff;border-radius:28px;padding:34px 24px;box-shadow:0 24px 80px #8c59651c;backdrop-filter:blur(14px)}
+.kicker{font-size:10px;letter-spacing:3px;color:#b68b91;margin:0 0 18px}
+h1{font-family:Georgia,serif;font-weight:400;color:#95616d;font-size:clamp(34px,9vw,46px);margin:8px 0 14px;direction:rtl}
+.heart{color:#c88c9b}.message{font-size:18px;line-height:2;color:#805c63;margin:0 auto;max-width:340px}
+.rule{height:1px;width:58px;background:#d7b5b5;margin:23px auto}
+.small{font-size:14px;color:#a47c83;line-height:1.9}
+.action{border:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:25px;padding:13px 25px;border-radius:999px;background:linear-gradient(120deg,#b77c8a,#95616d);color:#fff;font-size:14px;cursor:pointer;box-shadow:0 9px 24px #95616d30;text-decoration:none;transition:.25s}
+.action:hover{transform:translateY(-2px)}
+#envelopeStage{display:none}#envelopeStage.show{display:block;animation:fade .65s ease both}
+#intro.hide{display:none}@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.env-wrap{height:205px;display:grid;place-items:center;perspective:900px;margin:10px auto 14px}
+.envelope{width:238px;height:150px;position:relative;cursor:pointer;border:0;background:transparent;filter:drop-shadow(0 15px 18px #9c667326);transition:transform .3s}
+.envelope:hover{transform:translateY(-4px)}
+.back{position:absolute;inset:0;background:#e8bdc7;border-radius:12px}
+.paper{position:absolute;left:13px;right:13px;top:9px;height:128px;background:linear-gradient(145deg,#fff,#fff5f6);border-radius:7px;display:grid;place-items:center;color:#a66c7b;font-family:Georgia,serif;font-size:19px;transition:transform .8s cubic-bezier(.2,.8,.2,1);z-index:1}
+.front{position:absolute;inset:0;background:linear-gradient(145deg,#f0ccd3,#dfabb9);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:0 0 12px 12px;z-index:3}
+.flap{position:absolute;inset:0;background:linear-gradient(145deg,#f7dce1,#e9b9c5);clip-path:polygon(0 0,100% 0,50% 66%);transform-origin:top;transition:transform .75s cubic-bezier(.2,.8,.2,1);z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff1f4,#bd788a);color:#fff;font-size:21px;box-shadow:0 4px 13px #9e4f6d35;transition:opacity .3s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}.envelope.open .paper{transform:translateY(-75px);transition-delay:.25s}.envelope.open .seal{opacity:0}
+.hint{font-size:13px;color:#a07881;margin:0 0 16px}.disabled{opacity:.45;pointer-events:none}
+.foot{font-size:10px;letter-spacing:2px;color:#b18d94;margin-top:22px}
+.petal{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:9}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(620deg);opacity:.1}}
+</style></head>
+<body><div class="glow g1"></div><div class="glow g2"></div>
+<main class="shell">
+<section class="panel" id="intro">
+<p class="kicker">A QUIET NOTE FROM THE HEART</p>
+<h1>إلى <span class="heart">سمائي</span> ♥</h1>
+<p class="message">يا سمائي…<br>لكِ رسالة صغيرة،<br>كتبتها لكِ بكل ما في قلبي.</p>
+<div class="rule"></div>
+<p class="small">لحظة هادئة… وشيء جميل أريد أن يصلكِ.</p>
+<button class="action" id="showEnvelope">اضغطي هنا لفتح الظرف <span>♡</span></button>
+</section>
+<section class="panel" id="envelopeStage">
+<p class="kicker">A LETTER JUST FOR YOU</p>
+<h1>إلى <span class="heart">سمائي</span> ♥</h1>
+<p class="small">افتحي الظرف يا سمائي… هناك كلمات تنتظركِ.</p>
+<div class="env-wrap"><button class="envelope" id="env" aria-label="افتحي الظرف">
+<span class="back"></span><span class="paper">رسالة لكِ يا سمائي 💌</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
+</button></div>
+<p class="hint" id="hint">المسي الظرف وافتحي رسالتكِ…</p>
+<a class="action disabled" id="go" href="https://waddah-sama-vvip.onrender.com" rel="noopener">افتحي عالمنا الخاص <span>♡</span></a>
+</section>
+<p class="foot">MADE WITH LOVE · WADDAH FOR SAMAI</p>
+</main>
+<script>
+const intro=document.getElementById('intro'),stage=document.getElementById('envelopeStage'),show=document.getElementById('showEnvelope'),env=document.getElementById('env'),go=document.getElementById('go'),hint=document.getElementById('hint');let opened=false;
+function petals(n=22){for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petal';p.textContent=['🌸','🌹','♡','✿'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*16)+'px';p.style.animationDuration=(4+Math.random()*4)+'s';p.style.setProperty('--drift',(Math.random()*150-75)+'px');document.body.append(p);setTimeout(()=>p.remove(),8500)}}
+show.addEventListener('click',()=>{intro.classList.add('hide');stage.classList.add('show');});
+env.addEventListener('click',()=>{if(opened)return;opened=true;env.classList.add('open');hint.textContent='وصلتكِ رسالة من وضاح يا سمائي…';go.classList.remove('disabled');petals(28)});
+</script></body></html>

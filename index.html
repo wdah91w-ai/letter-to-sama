@@ -55,18 +55,90 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opaci
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
 @media(max-width:600px){.cinema-intro p{font-size:14px}.hero:before,.hero:after{width:100px;height:100px}.reading-progress{height:3px}}
 
+
+/* VVIP edition — velvet rose, pearl light and cinematic motion */
+:root{--vvip-rose:#b84e70;--vvip-petal:#f4c5d2;--vvip-ink:#482838;--vvip-gold:#c8a36b;--vvip-glass:rgba(255,255,255,.66)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% 8%,#fff 0,transparent 34%),radial-gradient(ellipse at 90% 28%,#f8dce5 0,transparent 38%),linear-gradient(160deg,#fffafc,#f8edf2 48%,#fff)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 50% 0%,#fff9 0 1px,transparent 2px);background-size:31px 31px;opacity:.6}
+.site{position:relative;z-index:1}
+.nav{backdrop-filter:blur(18px);background:#fff9!important;border:1px solid #fff!important;box-shadow:0 12px 45px #9b53621c!important}
+.nav button{transition:transform .25s,color .25s,background .25s}
+.nav button:hover{transform:translateY(-3px);color:var(--vvip-rose)}
+.hero{min-height:72vh;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;isolation:isolate;padding:clamp(65px,12vw,130px) 22px!important}
+.hero:before{width:min(75vw,580px)!important;height:min(75vw,580px)!important;border:1px solid #e9b9c8!important;box-shadow:0 0 0 18px #f8e6ec55,0 0 0 38px #fff7,0 0 100px #eab6c755;animation:vvipOrbit 32s linear infinite!important}
+.hero:after{width:min(55vw,390px)!important;height:min(55vw,390px)!important;border:1px dashed #d8a1b2!important;animation:vvipOrbit 22s linear infinite reverse!important}
+.hero h1{font-size:clamp(58px,11vw,112px)!important;text-shadow:0 12px 35px #b75b7830;letter-spacing:-2px}
+.hero .bigrose{font-size:clamp(52px,9vw,90px)!important;filter:drop-shadow(0 12px 25px #d987a755);animation:roseFloat 4s ease-in-out infinite}
+.hero .sub{font-size:clamp(17px,2.3vw,21px)!important;line-height:2.15!important}
+.section{position:relative}
+.sectionhead h2{font-size:clamp(29px,5vw,43px)!important;text-shadow:0 6px 25px #d89aab25}
+.memory{border:1px solid #fff!important;box-shadow:0 18px 48px #6d33451a,0 3px 10px #a45c7020!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s!important}
+.memory:hover{transform:translateY(-9px) rotate(0deg) scale(1.015)!important;box-shadow:0 28px 65px #6d33452b!important}
+.memory img{filter:saturate(1.04);transition:transform .8s!important}
+.memory:hover img{transform:scale(1.045)!important}
+.letter{position:relative;border:1px solid #fff!important;background:linear-gradient(145deg,#fffefaee,#fff3f7ee)!important;box-shadow:0 30px 90px #8c4b6020, inset 0 0 55px #fff!important}
+.letter p{font-size:clamp(16px,2vw,18px)!important;line-height:2.25!important;color:#5c3c49!important}
+.flowerwall .flower,.giftrow .gift{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s!important}
+.flowerwall .flower:hover,.giftrow .gift:hover{transform:translateY(-7px) rotate(-2deg) scale(1.035)!important;box-shadow:0 18px 42px #bd6c862e!important}
+.music{border:1px solid #fff!important;background:linear-gradient(145deg,#fff9fc,#f5e4eb)!important;box-shadow:0 24px 70px #85465c1c!important}
+.cover .panel{border:1px solid #fff!important;box-shadow:0 30px 100px #8c425e30,0 0 0 10px #fff5!important;backdrop-filter:blur(20px)}
+button{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease!important}
+button:hover{filter:brightness(1.04);box-shadow:0 10px 30px #a94e6b2c}
+button:active{transform:scale(.97)}
+.promise-section{padding-top:65px}
+.promise-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px auto;max-width:1050px}
+.promise-card{padding:26px 18px;border:1px solid #fff;border-radius:25px;background:linear-gradient(150deg,#ffffffd9,#f7e5ecb8);box-shadow:0 18px 45px #8b4a5e12;text-align:center;transition:transform .4s,box-shadow .4s}
+.promise-card:hover{transform:translateY(-8px);box-shadow:0 25px 55px #8b4a5e22}
+.promise-card span{font-size:38px;display:block;filter:drop-shadow(0 7px 12px #cf829855)}
+.promise-card h3{color:#a94e6b;margin:12px 0 7px}
+.promise-card p{font-size:14px;line-height:1.9;color:#755363;margin:0}
+.seal-button{display:block;margin:25px auto 0}
+.vvip-modal{position:fixed;inset:0;z-index:2100;display:none;place-items:center;padding:20px;background:#2d1522c9;backdrop-filter:blur(16px)}
+.vvip-modal.open{display:grid;animation:fadeIn .45s ease}
+.vvip-envelope{width:min(540px,100%);padding:35px 28px;text-align:center;border:1px solid #fff;border-radius:30px;background:radial-gradient(circle at top,#fff,#fff1f5 70%,#f3dce5);box-shadow:0 35px 110px #16081180;animation:envelopeIn .7s cubic-bezier(.2,.8,.2,1)}
+.vvip-envelope .seal{font-size:56px;animation:roseFloat 3s ease-in-out infinite}
+.vvip-envelope h2{font-family:Georgia,serif;color:#a34463;font-size:32px}
+.vvip-envelope p{color:#684757;line-height:2;font-size:17px}
+.vvip-close{margin-top:12px}
+.ambient-rose{position:fixed;z-index:3;bottom:24px;left:22px;width:58px;height:58px;border-radius:50%;border:1px solid #fff;background:linear-gradient(145deg,#fff,#f4d5df);box-shadow:0 12px 35px #9b53623a;display:grid;place-items:center;font-size:27px;cursor:pointer;animation:roseFloat 4s ease-in-out infinite}
+.vvip-petal{position:fixed;top:-60px;z-index:4;pointer-events:none;animation:petalDrift linear forwards;filter:drop-shadow(0 5px 8px #b44c7025)}
+.vvip-glow{position:fixed;z-index:0;width:240px;height:240px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#f4bfd055,transparent 70%);filter:blur(10px);animation:glowDrift 18s ease-in-out infinite alternate}
+@keyframes vvipOrbit{to{transform:rotate(360deg)}}
+@keyframes roseFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes petalDrift{0%{transform:translate3d(0,-8vh,0) rotate(0) scale(.7);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--drift),112vh,0) rotate(var(--spin)) scale(1.15);opacity:0}}
+@keyframes glowDrift{from{transform:translate(-5vw,0)}to{transform:translate(8vw,15vh)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes envelopeIn{from{transform:translateY(30px) scale(.88);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:760px){.promise-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.promise-card{padding:20px 13px}.ambient-rose{width:50px;height:50px;bottom:16px;left:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style></head><body>
-<div class="reading-progress" id="readingProgress"></div>
+<div class="reading-progress" id="readingProgress"></div><div class="vvip-glow" style="top:18%;left:-80px"></div><div class="vvip-glow" style="top:65%;right:-90px;animation-delay:-7s"></div>
 <section class="cover" id="lock"><div class="panel"><span class="bigrose">🌹</span><div class="eyebrow">A LITTLE LETTER FROM WADDAH</div><h1>إلى سما</h1><p>هناك رسالة صغيرة تنتظركِ…<br>لكنها لا تُفتح إلا برمزنا الخاص.</p><input class="input" id="pass" placeholder="كلمة المرور" inputmode="text" autocomplete="off"><br><br><button onclick="unlock()">افتحي رسالتي ♥</button><div class="error" id="err"></div><div class="muted" style="font-size:12px">تلميح: تاريخ لا أنساه</div></div></section>
 <main class="site hidden" id="main"><nav class="nav"><button onclick="go('home')">البداية</button><button onclick="go('memories')">ذكرياتنا</button><button onclick="go('letter')">رسالتي</button><button onclick="go('flowers')">حديقة الورد</button><button onclick="go('secrets')">أسرار صغيرة</button></nav>
 <section class="hero" id="home"><div class="eyebrow">FROM WADDAH, WITH LOVE</div><span class="bigrose">💗</span><h1>سما…</h1><p class="sub">ما جئت اليوم لأبحث عن مناسبة أكتب لكِ فيها، جئت لأنكِ تستحقين أن تسمعي الكلام الجميل، ولأن في قلبي حباً واعتذاراً لا أريد أن يبقيا حبيسي الصمت.</p><button onclick="go('letter')">اقرئي ما في قلبي</button><div class="divider">❀ ✿ ❀</div></section>
 <section class="section" id="memories"><div class="sectionhead"><h2>حكايتنا في صور</h2><p>لكل صورة حكاية… ولكل حكاية مكان في قلبي. اضغطي على أي صورة.</p></div><div class="grid" id="gallery"></div></section>
-<section class="section" id="letter"><div class="sectionhead"><h2>رسالة من وضاح إلى سما</h2><p>اقرئيها على مهل… كتبتها لكِ من القلب.</p></div><article class="letter"><div class="quote">«أحبك، وأعتذر، وما زلت أختارك»</div><p>إلى سما، حبيبتي…</p><p>أعرف أن الحب ليس كلمات جميلة فقط، بل اهتمام واحتواء وصدق، وأن الاعتذار الحقيقي لا يكون بمجرد كلمة، بل بأن نفهم وجع من نحب ونحاول ألا نكرره.</p><p>إذا أخطأت في حقك، أو قصّرت معك، أو جعلتك تشعرين في لحظة أنكِ أقل من مكانتك في قلبي، فأنا آسف. لم يكن هذا ما أتمناه لكِ، ولا ما تستحقينه مني.</p><p>أنتِ لستِ تفصيلاً عابراً في يومي؛ أنتِ من الأشخاص الذين تصبح معهم أبسط اللحظات ذكرى ثمينة. حتى الطريق، والوردة، واليد التي تمسك يدي، والوجبة التي نتشاركها… كلها أشياء عادية عند الآخرين، لكنها عندي تحمل شيئاً منكِ.</p><p>لا أطلب منكِ أن تنسي ما أزعجكِ بسرعة، ولا أن تتجاوزي مشاعركِ من أجلي. أريد فقط أن تعرفي أنني أسمعكِ، وأنني مستعد أن أتعلم كيف أحبكِ بالطريقة التي تليق بكِ.</p><p>أتمنى أن تكون الأيام القادمة أحنّ علينا، وأن أكون لكِ سبب طمأنينة لا سبب حزن، وابتسامة لا دمعة.</p><p>شكراً لأنكِ سما… وشكراً لكل لحظة جميلة جمعتني بكِ.</p><div class="quote">أختاركِ اليوم، وأتمنى أن أكون عند حسن اختياركِ دائماً. ❤️</div><p style="text-align:left">بكل الحب والاعتذار،<br><b>وضاح</b></p></article></section>
+<section class="section" id="letter"><div class="sectionhead"><h2>رسالة من وضاح إلى سما</h2><p>اقرئيها على مهل… كتبتها لكِ من القلب.</p></div><article class="letter"><div class="quote">«أنا أحبك يا سما… وآسف من قلبي»</div>
+<p>سما حبيبتي،</p>
+<p>مدري كيف أرتّب الكلام اللي في قلبي، بس اللي أعرفه إني ما أبغى يمر يوم وأنتِ شايلة بخاطرك مني وأنا ساكت. إذا زعلتك أو قصّرت معك، فأنا آسف… والله ما كان ودي أكون سبب ضيقتك.</p>
+<p>يمكن ما أعرف كل مرة أعبّر بالطريقة الصح، ويمكن أحياناً أخربها وأنا قصدي غير، بس صدقيني مكانك عندي كبير، وما أبغى كلامي يكون مجرد كلام حلو وخلاص. أبغى تشوفي حبي لك في اهتمامي وتصرفاتي، وفي إني أحاول أفهمك وأكون أحنّ عليك.</p>
+<p>وأكثر شيء أحبه فينا هي تفاصيلنا الصغيرة… مسكة يد، وردة، مشوار بالسيارة، ضحكة فجأة، وحتى الأكل اللي نتقاسمه. يمكن أشياء بسيطة، بس أنا أحفظها بقلبي وأرجع لها كل ما اشتقت لك.</p>
+<p>ما بطلب منك تنسين زعلك بسرعة، ولا أبغى أضغط عليك. بس أتمنى تعطيني فرصة أصلّح اللي أقدر عليه، وأثبت لك بالأفعال إنك غالية وإن مشاعرك تهمني.</p>
+<p>أنا أحبك يا سما، وأبغى أيامنا الجاية تكون أهدأ وأحلى، ونضحك فيها أكثر من ما نزعل. وإذا قصّرت اليوم، أتمنى أكون بكرة أحسن لك، مو بس بالكلام… بالفعل.</p>
+<div class="quote">«أنتِ مو شخص عابر بحياتي… أنتِ سما، وبس.» ❤️</div>
+<p style="text-align:left">من وضاح، اللي يحبك ويعتذر لك من قلبه،<br><b>وضاح</b></p></article></section>
 <section class="section" id="flowers"><div class="sectionhead"><h2>حديقة صغيرة لكِ 🌷</h2><p>كل وردة تحمل معنى. المسّيها لتفتحي رسالتها، واضغطي زر الورود لتتساقط بتلاتها.</p></div><div class="flowerwall" id="flowerwall"></div><div style="text-align:center;margin-top:25px"><button onclick="rain()">🌸 أمطري الصفحة وروداً</button></div></section>
-<section class="section" id="secrets"><div class="sectionhead"><h2>أشياء صغيرة مخبأة لكِ</h2><p>افتحي الهدايا والرسائل واحدة تلو الأخرى.</p></div><div class="giftrow" id="gifts"></div><div class="sectionhead" style="margin-top:40px"><h2>رسائل لا تظهر إلا بالضغط</h2></div><div id="secretsList"></div></section><section class="section"><div class="music"><span style="font-size:42px">🎶</span><h2>أغنية أهديها لكِ</h2><p>«تملي معاك» — عمرو دياب<br>لأن بعض الأغاني تشبه الذكريات التي لا نريد أن تنتهي.</p><div style="position:relative;width:100%;max-width:720px;margin:22px auto 12px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #83475a22"><iframe src="https://www.youtube-nocookie.com/embed/EgmXTmj62ic?rel=0" title="عمرو دياب - تملي معاك" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="muted" style="font-size:12px">اضغطي تشغيل للاستماع داخل الموقع. قد يفتح YouTube التطبيق على بعض أجهزة الآيفون.</p></div></section>
+<section class="section" id="secrets"><div class="sectionhead"><h2>أشياء صغيرة مخبأة لكِ</h2><p>افتحي الهدايا والرسائل واحدة تلو الأخرى.</p></div><div class="giftrow" id="gifts"></div><div class="sectionhead" style="margin-top:40px"><h2>رسائل لا تظهر إلا بالضغط</h2></div><div id="secretsList"></div></section><section class="section promise-section" id="promises"><div class="sectionhead"><h2>أشياء أوعدك فيها 🤍</h2><p>مو وعود كبيرة تنقال وبس… أشياء بسيطة أبغى ألتزم فيها معك.</p></div><div class="promise-grid">
+<article class="promise-card"><span>🫶</span><h3>أسمعك</h3><p>أسمعك للآخر، وأفهم شعورك قبل ما أبرر موقفي.</p></article>
+<article class="promise-card"><span>🌷</span><h3>أهتم</h3><p>ما أخلي التفاصيل الصغيرة اللي تفرحك تمرّ من غير ما أنتبه لها.</p></article>
+<article class="promise-card"><span>🕊️</span><h3>أكون أحنّ</h3><p>إذا اختلفنا، أختار الهدوء والكلام اللي ما يجرحك.</p></article>
+<article class="promise-card"><span>💗</span><h3>أثبت لك</h3><p>أخلي أفعالي تسبق كلامي، وأشتغل على نفسي عشاننا.</p></article>
+</div><button class="seal-button" onclick="openPromise()">افتحي وعداً صغيراً مني ✨</button></section><section class="section"><div class="music"><span style="font-size:42px">🎶</span><h2>أغنية أهديها لكِ</h2><p>«تملي معاك» — عمرو دياب<br>لأن بعض الأغاني تشبه الذكريات التي لا نريد أن تنتهي.</p><div style="position:relative;width:100%;max-width:720px;margin:22px auto 12px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #83475a22"><iframe src="https://www.youtube-nocookie.com/embed/EgmXTmj62ic?rel=0" title="عمرو دياب - تملي معاك" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="muted" style="font-size:12px">اضغطي تشغيل للاستماع داخل الموقع. قد يفتح YouTube التطبيق على بعض أجهزة الآيفون.</p></div></section>
 <footer class="footer"><div style="font-size:32px">🌹🤍🌹</div><p>هذه ليست نهاية الرسالة…<br>بل تذكير صغير بأنكِ غالية.</p><b>Waddah ♥ Sama</b></footer></main><button class="topflower hidden" id="flowerBtn" onclick="rain()" aria-label="ورود">🌸</button><div id="toast" class="toast hidden" role="status"></div>
 
 <div class="cinema-intro" id="cinemaIntro" aria-live="polite"><div class="intro-inner"><div class="intro-mark">🌹</div><div class="intro-kicker">A PRIVATE WORLD FOR SAMA</div><h2>هذه الحكاية… لكِ وحدكِ</h2><p>خذي نفساً هادئاً، وافتحي قلبكِ لرسالة صغيرة من وضاح.</p><button onclick="enterWorld()">ادخلي إلى حكايتنا ♥</button></div></div>
+<div class="vvip-modal" id="promiseModal" role="dialog" aria-modal="true" aria-label="وعد من وضاح" onclick="if(event.target===this)closePromise()"><div class="vvip-envelope"><div class="seal">💌</div><div class="eyebrow">JUST BETWEEN US</div><h2>وعد من وضاح</h2><p>يا سما، ما أبغى أوعدك بكلام أكبر مني. أوعدك إني أحاول كل يوم أكون أهدأ، وأفهمك أكثر، وأنتبه للأشياء اللي تفرحك واللي تضايقك. وإذا غلطت، ما أتهرّب من غلطتي… أتعلم وأصلّح. لأنك تهمّيني، ولأن اللي بيننا يستاهل مني أحسن ما عندي.</p><div style="font-size:26px;margin:12px">🌹 🤍 🌹</div><button class="vvip-close" onclick="closePromise()">وصلني وعدك ♥</button></div></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ذكرى من صورنا" onclick="if(event.target===this)closeMemory()">
 <button class="lightbox-close" onclick="closeMemory()" aria-label="إغلاق">×</button>
 <div class="lightbox-card">
@@ -147,5 +219,13 @@ window.addEventListener('scroll',updateProgress,{passive:true});updateProgress()
 let sparkleTick=0;
 document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||Date.now()-sparkleTick<90)return;sparkleTick=Date.now();const s=document.createElement('i');s.className='sparkle';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),2900)},{passive:true});
 document.addEventListener('click',e=>{if(e.target.closest('button,.memory,.flower,.gift,.secret')){const h=document.createElement('span');h.className='tap-heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=(e.clientX-8)+'px';h.style.top=(e.clientY-8)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),950)}});
+
+
+function openPromise(){const m=document.getElementById('promiseModal');if(m){m.classList.add('open');document.body.style.overflow='hidden';rain(18)}}
+function closePromise(){const m=document.getElementById('promiseModal');if(m)m.classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePromise()});
+function vvipRain(count=22){const symbols=['🌹','🌸','🌷','✿','❀','🤍'];for(let i=0;i<count;i++){const p=document.createElement('span');p.className='vvip-petal';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(14+Math.random()*24)+'px';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.setProperty('--spin',(Math.random()*540-270)+'deg');p.style.animationDuration=(7+Math.random()*8)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),16000)}}
+document.addEventListener('click',e=>{if(e.target.closest('button,.memory,.flower,.gift')){const s=document.createElement('span');s.className='tap-heart';s.textContent=['♡','✦','🌸'][Math.floor(Math.random()*3)];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}});
+let vvipRainTimer=setInterval(()=>{if(!document.hidden)vvipRain(2)},4800);
 
 </script></body></html>

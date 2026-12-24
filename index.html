@@ -113,12 +113,29 @@ button:active{transform:scale(.97)}
 @media(max-width:760px){.promise-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.promise-card{padding:20px 13px}.ambient-rose{width:50px;height:50px;bottom:16px;left:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+.secret-star-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px auto 4px;color:#a77b8b;font-size:12px;opacity:.8}
+.hidden-star{appearance:none;border:1px solid #edcbd6!important;background:linear-gradient(145deg,#fff,#f9e6ed)!important;color:#c16b87!important;width:38px;height:38px;min-width:38px;border-radius:50%!important;padding:0!important;font-size:21px!important;box-shadow:0 5px 18px #a94e6b16!important;cursor:pointer;transition:transform .35s,box-shadow .35s!important}
+.hidden-star:hover{transform:rotate(45deg) scale(1.15)!important;box-shadow:0 0 22px #e6a8bd88!important}
+.hidden-star.found{background:linear-gradient(145deg,#f5dce5,#fff)!important;color:#9f4564!important;box-shadow:0 0 0 4px #f7e3eb,0 0 24px #d889a6!important}
+.secret-hunt{position:fixed;right:18px;bottom:22px;z-index:900;width:52px;height:52px;border-radius:50%;border:1px solid #fff;background:linear-gradient(145deg,#fff,#f5dce5);box-shadow:0 12px 34px #8d405b32;color:#b64e70;font-size:22px;display:grid;place-items:center;cursor:pointer;animation:roseFloat 4s ease-in-out infinite}
+.secret-hunt .hunt-count{position:absolute;top:-5px;right:-4px;background:#a94e6b;color:#fff;border-radius:20px;font-size:10px;padding:2px 6px}
+.secret-modal{position:fixed;inset:0;z-index:2200;display:none;place-items:center;padding:18px;background:#24101dcc;backdrop-filter:blur(18px)}
+.secret-modal.open{display:grid;animation:fadeIn .45s ease}
+.secret-card{position:relative;width:min(560px,100%);padding:34px 27px 28px;border:1px solid #fff;border-radius:30px;text-align:center;background:radial-gradient(circle at 50% 0,#fff,#fff3f7 68%,#f1dce5);box-shadow:0 35px 110px #10050a99;animation:envelopeIn .65s cubic-bezier(.2,.8,.2,1)}
+.secret-card .secret-rose{font-size:54px;filter:drop-shadow(0 8px 20px #c16b8770);animation:roseFloat 3s ease-in-out infinite}
+.secret-card h2{font-family:Georgia,serif;color:#a34463;font-size:clamp(27px,6vw,38px);margin:12px 0}
+.secret-card p{font-size:16px;line-height:2.15;color:#694657}
+.secret-card .signature{font-family:Georgia,serif;color:#a34463;font-size:21px;margin-top:20px}
+.secret-card .close-secret{margin-top:12px}
+@media(max-width:600px){.secret-hunt{right:13px;bottom:82px;width:48px;height:48px}.secret-card{padding:28px 20px}.secret-star-row{font-size:11px}}
+
 </style></head><body>
 <div class="reading-progress" id="readingProgress"></div><div class="vvip-glow" style="top:18%;left:-80px"></div><div class="vvip-glow" style="top:65%;right:-90px;animation-delay:-7s"></div>
 <section class="cover" id="lock"><div class="panel"><span class="bigrose">🌹</span><div class="eyebrow">A LITTLE LETTER FROM WADDAH</div><h1>إلى سما</h1><p>هناك رسالة صغيرة تنتظركِ…<br>لكنها لا تُفتح إلا برمزنا الخاص.</p><input class="input" id="pass" placeholder="كلمة المرور" inputmode="text" autocomplete="off"><br><br><button onclick="unlock()">افتحي رسالتي ♥</button><div class="error" id="err"></div><div class="muted" style="font-size:12px">تلميح: تاريخ لا أنساه</div></div></section>
 <main class="site hidden" id="main"><nav class="nav"><button onclick="go('home')">البداية</button><button onclick="go('memories')">ذكرياتنا</button><button onclick="go('letter')">رسالتي</button><button onclick="go('flowers')">حديقة الورد</button><button onclick="go('secrets')">أسرار صغيرة</button></nav>
 <section class="hero" id="home"><div class="eyebrow">FROM WADDAH, WITH LOVE</div><span class="bigrose">💗</span><h1>سما…</h1><p class="sub">ما جئت اليوم لأبحث عن مناسبة أكتب لكِ فيها، جئت لأنكِ تستحقين أن تسمعي الكلام الجميل، ولأن في قلبي حباً واعتذاراً لا أريد أن يبقيا حبيسي الصمت.</p><button onclick="go('letter')">اقرئي ما في قلبي</button><div class="divider">❀ ✿ ❀</div></section>
-<section class="section" id="memories"><div class="sectionhead"><h2>حكايتنا في صور</h2><p>لكل صورة حكاية… ولكل حكاية مكان في قلبي. اضغطي على أي صورة.</p></div><div class="grid" id="gallery"></div></section>
+<section class="section" id="memories"><div class="sectionhead"><h2>حكايتنا في صور</h2><p>لكل صورة حكاية… ولكل حكاية مكان في قلبي. اضغطي على أي صورة.</p></div><div class="grid" id="gallery"></div><div class="secret-star-row"><button class="hidden-star" data-star="memory" aria-label="نجمة مخفية قرب الذكريات" onclick="collectSecret('memory')">✧</button><span>أحياناً أجمل الأشياء تكون مخبّأة بين التفاصيل…</span></div></section>
 <section class="section" id="letter"><div class="sectionhead"><h2>رسالة من وضاح إلى سما</h2><p>اقرئيها على مهل… كتبتها لكِ من القلب.</p></div><article class="letter"><div class="quote">«أنا أحبك يا سما… وآسف من قلبي»</div>
 <p>سما حبيبتي،</p>
 <p>مدري كيف أرتّب الكلام اللي في قلبي، بس اللي أعرفه إني ما أبغى يمر يوم وأنتِ شايلة بخاطرك مني وأنا ساكت. إذا زعلتك أو قصّرت معك، فأنا آسف… والله ما كان ودي أكون سبب ضيقتك.</p>
@@ -128,17 +145,31 @@ button:active{transform:scale(.97)}
 <p>أنا أحبك يا سما، وأبغى أيامنا الجاية تكون أهدأ وأحلى، ونضحك فيها أكثر من ما نزعل. وإذا قصّرت اليوم، أتمنى أكون بكرة أحسن لك، مو بس بالكلام… بالفعل.</p>
 <div class="quote">«أنتِ مو شخص عابر بحياتي… أنتِ سما، وبس.» ❤️</div>
 <p style="text-align:left">من وضاح، اللي يحبك ويعتذر لك من قلبه،<br><b>وضاح</b></p></article></section>
-<section class="section" id="flowers"><div class="sectionhead"><h2>حديقة صغيرة لكِ 🌷</h2><p>كل وردة تحمل معنى. المسّيها لتفتحي رسالتها، واضغطي زر الورود لتتساقط بتلاتها.</p></div><div class="flowerwall" id="flowerwall"></div><div style="text-align:center;margin-top:25px"><button onclick="rain()">🌸 أمطري الصفحة وروداً</button></div></section>
+<section class="section" id="flowers"><div class="sectionhead"><h2>حديقة صغيرة لكِ 🌷</h2><p>كل وردة تحمل معنى. المسّيها لتفتحي رسالتها، واضغطي زر الورود لتتساقط بتلاتها.</p></div><div class="flowerwall" id="flowerwall"></div><div style="text-align:center;margin-top:25px"><button onclick="rain()">🌸 أمطري الصفحة وروداً</button></div><div class="secret-star-row"><button class="hidden-star" data-star="garden" aria-label="نجمة مخفية في الحديقة" onclick="collectSecret('garden')">✧</button><span>وردة واحدة قد تخبئ أكثر من رائحة…</span></div></section>
 <section class="section" id="secrets"><div class="sectionhead"><h2>أشياء صغيرة مخبأة لكِ</h2><p>افتحي الهدايا والرسائل واحدة تلو الأخرى.</p></div><div class="giftrow" id="gifts"></div><div class="sectionhead" style="margin-top:40px"><h2>رسائل لا تظهر إلا بالضغط</h2></div><div id="secretsList"></div></section><section class="section promise-section" id="promises"><div class="sectionhead"><h2>أشياء أوعدك فيها 🤍</h2><p>مو وعود كبيرة تنقال وبس… أشياء بسيطة أبغى ألتزم فيها معك.</p></div><div class="promise-grid">
 <article class="promise-card"><span>🫶</span><h3>أسمعك</h3><p>أسمعك للآخر، وأفهم شعورك قبل ما أبرر موقفي.</p></article>
 <article class="promise-card"><span>🌷</span><h3>أهتم</h3><p>ما أخلي التفاصيل الصغيرة اللي تفرحك تمرّ من غير ما أنتبه لها.</p></article>
 <article class="promise-card"><span>🕊️</span><h3>أكون أحنّ</h3><p>إذا اختلفنا، أختار الهدوء والكلام اللي ما يجرحك.</p></article>
 <article class="promise-card"><span>💗</span><h3>أثبت لك</h3><p>أخلي أفعالي تسبق كلامي، وأشتغل على نفسي عشاننا.</p></article>
 </div><button class="seal-button" onclick="openPromise()">افتحي وعداً صغيراً مني ✨</button></section><section class="section"><div class="music"><span style="font-size:42px">🎶</span><h2>أغنية أهديها لكِ</h2><p>«تملي معاك» — عمرو دياب<br>لأن بعض الأغاني تشبه الذكريات التي لا نريد أن تنتهي.</p><div style="position:relative;width:100%;max-width:720px;margin:22px auto 12px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #83475a22"><iframe src="https://www.youtube-nocookie.com/embed/EgmXTmj62ic?rel=0" title="عمرو دياب - تملي معاك" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="muted" style="font-size:12px">اضغطي تشغيل للاستماع داخل الموقع. قد يفتح YouTube التطبيق على بعض أجهزة الآيفون.</p></div></section>
-<footer class="footer"><div style="font-size:32px">🌹🤍🌹</div><p>هذه ليست نهاية الرسالة…<br>بل تذكير صغير بأنكِ غالية.</p><b>Waddah ♥ Sama</b></footer></main><button class="topflower hidden" id="flowerBtn" onclick="rain()" aria-label="ورود">🌸</button><div id="toast" class="toast hidden" role="status"></div>
+<footer class="footer"><div style="font-size:32px">🌹🤍🌹</div><p>هذه ليست نهاية الرسالة…<br>بل تذكير صغير بأنكِ غالية.</p><b>Waddah ♥ Sama</b><div class="secret-star-row final-star"><button class="hidden-star" data-star="ending" aria-label="نجمة مخفية في نهاية الرسالة" onclick="collectSecret('ending')">♡</button><span>إذا وصلتِ إلى هنا، فربما بقي شيء صغير لكِ…</span></div></footer></main><button class="topflower hidden" id="flowerBtn" onclick="rain()" aria-label="ورود">🌸</button><div id="toast" class="toast hidden" role="status"></div>
 
 <div class="cinema-intro" id="cinemaIntro" aria-live="polite"><div class="intro-inner"><div class="intro-mark">🌹</div><div class="intro-kicker">A PRIVATE WORLD FOR SAMA</div><h2>هذه الحكاية… لكِ وحدكِ</h2><p>خذي نفساً هادئاً، وافتحي قلبكِ لرسالة صغيرة من وضاح.</p><button onclick="enterWorld()">ادخلي إلى حكايتنا ♥</button></div></div>
 <div class="vvip-modal" id="promiseModal" role="dialog" aria-modal="true" aria-label="وعد من وضاح" onclick="if(event.target===this)closePromise()"><div class="vvip-envelope"><div class="seal">💌</div><div class="eyebrow">JUST BETWEEN US</div><h2>وعد من وضاح</h2><p>يا سما، ما أبغى أوعدك بكلام أكبر مني. أوعدك إني أحاول كل يوم أكون أهدأ، وأفهمك أكثر، وأنتبه للأشياء اللي تفرحك واللي تضايقك. وإذا غلطت، ما أتهرّب من غلطتي… أتعلم وأصلّح. لأنك تهمّيني، ولأن اللي بيننا يستاهل مني أحسن ما عندي.</p><div style="font-size:26px;margin:12px">🌹 🤍 🌹</div><button class="vvip-close" onclick="closePromise()">وصلني وعدك ♥</button></div></div>
+
+<div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle" onclick="if(event.target===this)closeSecret()">
+ <article class="secret-card">
+  <div class="secret-rose">💗🌹</div>
+  <div class="eyebrow">A LITTLE SECRET FROM WADDAH</div>
+  <h2 id="secretTitle">لقيتِ الشيء اللي خبّيته لكِ</h2>
+  <p>سما… إذا وصلتي لهنا، فهذا يعني إنكِ انتبهتي للتفاصيل الصغيرة، وهذا بالضبط الشيء اللي أحبه فيكِ.</p>
+  <p>يمكن ما أقدر أرجّع كل لحظة زعل، ولا أقدر أغيّر اللي صار، بس أقدر أكون صادق معك من اليوم: أنتِ غالية عليّ، ورضاكِ وراحتكِ يهمّوني. ما أبغى أكون شخص يقول أحبك وبس؛ أبغى أكون شخص تحسين معه بالحب والاهتمام والأمان.</p>
+  <p>وإذا ابتسمتي ولو شوي وأنتِ تقرئين هالكلام، فهذه أحلى مفاجأة لي. أحبك يا سما، وآسف من قلبي. 🤍</p>
+  <div class="signature">من وضاح، لكِ أنتِ وبس</div>
+  <button class="close-secret" onclick="closeSecret()">أحتفظ برسالتك بقلبي ♥</button>
+ </article>
+</div>
+<button class="secret-hunt" id="secretHunt" aria-label="تقدم المفاجأة المخفية" onclick="showHuntHint()">♡<span class="hunt-count" id="huntCount">0/3</span></button>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ذكرى من صورنا" onclick="if(event.target===this)closeMemory()">
 <button class="lightbox-close" onclick="closeMemory()" aria-label="إغلاق">×</button>
 <div class="lightbox-card">
@@ -227,5 +258,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePromise()});
 function vvipRain(count=22){const symbols=['🌹','🌸','🌷','✿','❀','🤍'];for(let i=0;i<count;i++){const p=document.createElement('span');p.className='vvip-petal';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(14+Math.random()*24)+'px';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.setProperty('--spin',(Math.random()*540-270)+'deg');p.style.animationDuration=(7+Math.random()*8)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),16000)}}
 document.addEventListener('click',e=>{if(e.target.closest('button,.memory,.flower,.gift')){const s=document.createElement('span');s.className='tap-heart';s.textContent=['♡','✦','🌸'][Math.floor(Math.random()*3)];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}});
 let vvipRainTimer=setInterval(()=>{if(!document.hidden)vvipRain(2)},4800);
+
+
+const foundSecrets=new Set();
+function collectSecret(which){
+ if(foundSecrets.has(which)){showHuntHint();return;}
+ foundSecrets.add(which);
+ const b=document.querySelector('[data-star="'+which+'"]');
+ if(b){b.classList.add('found');b.textContent='♥';b.setAttribute('aria-label','تم اكتشاف هذه المفاجأة');}
+ const count=document.getElementById('huntCount');
+ if(count)count.textContent=foundSecrets.size+'/3';
+ vvipRain(10);
+ if(foundSecrets.size===1)toast('لقيتِ أول نجمة… بقيت نجمتان صغيرتان ✨');
+ else if(foundSecrets.size===2)toast('قربتِ! بقيت نجمة واحدة مخبّأة 🌹');
+ else{toast('اكتملت النجوم الثلاث… هذه مفاجأتكِ 💗');setTimeout(openSecret,650);}
+}
+function showHuntHint(){
+ if(foundSecrets.size===3){openSecret();return;}
+ toast('في ثلاث نجمات صغيرة مخبّأة بين الذكريات والورد ونهاية الحكاية… لقيتِ '+foundSecrets.size+' من 3 ✨');
+}
+function openSecret(){const m=document.getElementById('secretModal');if(m){m.classList.add('open');document.body.style.overflow='hidden';vvipRain(35)}}
+function closeSecret(){const m=document.getElementById('secretModal');if(m)m.classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSecret()});
 
 </script></body></html>

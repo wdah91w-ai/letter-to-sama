@@ -14,7 +14,49 @@
 .memory:hover .photo{transform:scale(1.025);filter:saturate(1.08)}
 @media(max-width:600px){.lightbox{padding:10px}.lightbox-card{padding:10px;border-radius:22px}.lightbox-photo{max-height:62svh}.lightbox-caption{font-size:14px}}
 
+
+/* Cinematic chapter-two polish */
+:root{scroll-padding-top:92px}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.12;background-image:radial-gradient(#b95f7c 0.7px,transparent .7px);background-size:19px 19px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.reading-progress{position:fixed;top:0;right:0;height:4px;width:0;background:linear-gradient(90deg,#f4c2d0,#a94462,#f4c2d0);z-index:2000;box-shadow:0 0 15px #d9829e}
+.cinema-intro{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at center,#fff5f8 0,#e7b4c4 48%,#5e263b 100%);color:#7f304d;opacity:0;visibility:hidden;transition:opacity .65s,visibility .65s}
+.cinema-intro.show{opacity:1;visibility:visible}
+.cinema-intro .intro-inner{max-width:620px;transform:translateY(22px) scale(.96);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.cinema-intro.show .intro-inner{transform:none}
+.cinema-intro .intro-mark{font-size:clamp(58px,12vw,100px);filter:drop-shadow(0 12px 24px #8d315b55);animation:bob 2.5s infinite}
+.cinema-intro .intro-kicker{letter-spacing:5px;font-size:11px;color:#8b4961}
+.cinema-intro h2{font-family:Georgia,serif;font-size:clamp(38px,8vw,72px);color:#8d315b;margin:10px 0}
+.cinema-intro p{color:#744356}
+.cinema-intro button{background:linear-gradient(135deg,#a94462,#e4a2b7)}
+.reveal{opacity:0;transform:translateY(34px) scale(.985);filter:blur(5px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.8,.2,1),filter .85s}
+.reveal.in-view{opacity:1;transform:none;filter:none}
+.memory.reveal{transition-delay:var(--delay,0ms)}
+.nav button{position:relative;overflow:hidden}
+.nav button:after{content:"";position:absolute;inset:auto 22% 5px;height:2px;background:#c86d89;transform:scaleX(0);transition:transform .3s}
+.nav button.active:after{transform:scaleX(1)}
+.memory{position:relative;overflow:hidden}
+.memory:after{content:"✦";position:absolute;top:18px;left:18px;color:white;text-shadow:0 2px 12px #4d1f31;font-size:22px;opacity:0;transform:scale(.4) rotate(-40deg);transition:.4s;pointer-events:none}
+.memory:hover:after{opacity:1;transform:scale(1) rotate(0)}
+.letter{overflow:hidden}
+.letter:after{content:"";position:absolute;top:-40%;left:-70%;width:35%;height:180%;transform:rotate(20deg);background:linear-gradient(90deg,transparent,#fff8,transparent);animation:letterShine 8s ease-in-out infinite}
+@keyframes letterShine{0%,65%{left:-70%}100%{left:140%}}
+.gift,.flower{position:relative;overflow:hidden}
+.gift:active,.flower:active,.memory:active{transform:scale(.97)}
+.tap-heart{position:fixed;z-index:1800;pointer-events:none;color:#c65f80;font-size:22px;animation:heartLift .9s ease-out forwards;text-shadow:0 4px 10px #a9446233}
+@keyframes heartLift{to{transform:translateY(-65px) scale(1.7) rotate(18deg);opacity:0}}
+.sparkle{position:fixed;z-index:2;pointer-events:none;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #e9a8bc;animation:sparkFade 2.8s ease-out forwards}
+@keyframes sparkFade{to{transform:translateY(-45px) scale(.1);opacity:0}}
+.sectionhead h2{position:relative;display:inline-block}
+.sectionhead h2:after{content:"";display:block;width:48%;height:2px;margin:9px auto 0;background:linear-gradient(90deg,transparent,#d88da6,transparent)}
+.hero .sub{max-width:680px}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid #e8b9c8;border-radius:50%;width:230px;height:230px;opacity:.32;animation:orbit 18s linear infinite}
+.hero:before{top:20px;right:2%}.hero:after{bottom:10px;left:3%;width:150px;height:150px;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}
+@media(max-width:600px){.cinema-intro p{font-size:14px}.hero:before,.hero:after{width:100px;height:100px}.reading-progress{height:3px}}
+
 </style></head><body>
+<div class="reading-progress" id="readingProgress"></div>
 <section class="cover" id="lock"><div class="panel"><span class="bigrose">🌹</span><div class="eyebrow">A LITTLE LETTER FROM WADDAH</div><h1>إلى سما</h1><p>هناك رسالة صغيرة تنتظركِ…<br>لكنها لا تُفتح إلا برمزنا الخاص.</p><input class="input" id="pass" placeholder="كلمة المرور" inputmode="text" autocomplete="off"><br><br><button onclick="unlock()">افتحي رسالتي ♥</button><div class="error" id="err"></div><div class="muted" style="font-size:12px">تلميح: تاريخ لا أنساه</div></div></section>
 <main class="site hidden" id="main"><nav class="nav"><button onclick="go('home')">البداية</button><button onclick="go('memories')">ذكرياتنا</button><button onclick="go('letter')">رسالتي</button><button onclick="go('flowers')">حديقة الورد</button><button onclick="go('secrets')">أسرار صغيرة</button></nav>
 <section class="hero" id="home"><div class="eyebrow">FROM WADDAH, WITH LOVE</div><span class="bigrose">💗</span><h1>سما…</h1><p class="sub">ما جئت اليوم لأبحث عن مناسبة أكتب لكِ فيها، جئت لأنكِ تستحقين أن تسمعي الكلام الجميل، ولأن في قلبي حباً واعتذاراً لا أريد أن يبقيا حبيسي الصمت.</p><button onclick="go('letter')">اقرئي ما في قلبي</button><div class="divider">❀ ✿ ❀</div></section>
@@ -24,6 +66,7 @@
 <section class="section" id="secrets"><div class="sectionhead"><h2>أشياء صغيرة مخبأة لكِ</h2><p>افتحي الهدايا والرسائل واحدة تلو الأخرى.</p></div><div class="giftrow" id="gifts"></div><div class="sectionhead" style="margin-top:40px"><h2>رسائل لا تظهر إلا بالضغط</h2></div><div id="secretsList"></div></section><section class="section"><div class="music"><span style="font-size:42px">🎶</span><h2>أغنية أهديها لكِ</h2><p>«تملي معاك» — عمرو دياب<br>لأن بعض الأغاني تشبه الذكريات التي لا نريد أن تنتهي.</p><div style="position:relative;width:100%;max-width:720px;margin:22px auto 12px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #83475a22"><iframe src="https://www.youtube-nocookie.com/embed/EgmXTmj62ic?rel=0" title="عمرو دياب - تملي معاك" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="muted" style="font-size:12px">اضغطي تشغيل للاستماع داخل الموقع. قد يفتح YouTube التطبيق على بعض أجهزة الآيفون.</p></div></section>
 <footer class="footer"><div style="font-size:32px">🌹🤍🌹</div><p>هذه ليست نهاية الرسالة…<br>بل تذكير صغير بأنكِ غالية.</p><b>Waddah ♥ Sama</b></footer></main><button class="topflower hidden" id="flowerBtn" onclick="rain()" aria-label="ورود">🌸</button><div id="toast" class="toast hidden" role="status"></div>
 
+<div class="cinema-intro" id="cinemaIntro" aria-live="polite"><div class="intro-inner"><div class="intro-mark">🌹</div><div class="intro-kicker">A PRIVATE WORLD FOR SAMA</div><h2>هذه الحكاية… لكِ وحدكِ</h2><p>خذي نفساً هادئاً، وافتحي قلبكِ لرسالة صغيرة من وضاح.</p><button onclick="enterWorld()">ادخلي إلى حكايتنا ♥</button></div></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ذكرى من صورنا" onclick="if(event.target===this)closeMemory()">
 <button class="lightbox-close" onclick="closeMemory()" aria-label="إغلاق">×</button>
 <div class="lightbox-card">
@@ -38,8 +81,8 @@ const memories=[['hands','🤝','يد بيد','يدي اختارت يدكِ، و
 const flowers=[['🌹','وردة الحب','أحبكِ حباً لا يحتاج إلى مناسبة.'],['🌷','وردة الاعتذار','سامحيني إن أخطأت، وسأجعل أفعالي أصدق من كلامي.'],['🌸','زهرة البدايات','أتمنى أن نبدأ كل يوم بقلب أهدأ وأحنّ.'],['🌼','زهرة الفرح','ضحكتكِ من الأشياء التي أتمنى ألا تغيب.'],['🪻','زهرة الطمأنينة','أتمنى أن تشعري معي بالأمان والراحة.'],['🌺','زهرة الوعد','سأحاول كل يوم أن أكون أفضل، لا بالكلام وحده.'],['💐','باقة لكِ','لو استطعت لجعلت كل يومكِ ورداً.'],['🪷','زهرة الصبر','مشاعركِ مهمة، وسأحترم وقتكِ ومساحتكِ.']];
 const gifts=['رسالة اشتياق','وعد صغير','اعتذار من القلب','مفاجأة'];
 const secrets=['إذا اشتقتِ لي، تذكري أن هناك قلباً يتمنى قربكِ الآن.','أكثر ما أتمناه أن تكوني مطمئنة وسعيدة، حتى في الأيام الصعبة.','لا أريد أن أربح نقاشاً وأخسركِ؛ أريد أن نفهم بعضنا.','أحب تفاصيلكِ التي قد لا تنتبهين لها أنتِ.'];
-function unlock(){if(document.getElementById('pass').value.trim()==='24/8'){document.getElementById('lock').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('flowerBtn').classList.remove('hidden');rain(12); }else{document.getElementById('err').textContent='الرمز غير صحيح… حاولي مرة أخرى يا سما 💗';}}
-document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});rain(5)}
+function unlock(){if(document.getElementById('pass').value.trim()==='24/8'){document.getElementById('lock').style.transition='opacity .8s,transform .8s';document.getElementById('lock').style.opacity='0';document.getElementById('lock').style.transform='scale(1.04)';document.getElementById('main').classList.remove('hidden');document.getElementById('flowerBtn').classList.remove('hidden');setTimeout(()=>{document.getElementById('lock').classList.add('hidden');document.getElementById('cinemaIntro').classList.add('show');rain(32);},650);}else{document.getElementById('err').textContent='الرمز غير صحيح… حاولي مرة أخرى يا سما 💗';document.getElementById('lock').animate([{transform:'translateX(0)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'translateX(0)'}],{duration:360});}}\nfunction enterWorld(){document.getElementById('cinemaIntro').classList.remove('show');setTimeout(()=>document.getElementById('cinemaIntro').style.display='none',700);rain(48);document.getElementById('home').scrollIntoView({behavior:'smooth'});}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});function go(id){const target=document.getElementById(id);if(!target)return;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')===\"go('"+id+"')\"));target.scrollIntoView({behavior:'smooth',block:'start'});rain(7);}
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add('hidden'),3500)}
 function rain(n=28){const symbols=['🌸','🌹','💗','🌷','❀'];for(let i=0;i<n;i++){let p=document.createElement('span');p.className='petal';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+'vw';p.style.animationDuration=(4+Math.random()*5)+'s';p.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),9500)}}
 const gallery=document.getElementById('gallery');memories.forEach((m,i)=>{let card=document.createElement('article');card.className='memory';card.style.setProperty('--tilt',i%2?'1deg':'-1deg');card.innerHTML=`<img class="photo" src="${IMGS[m[0]]}" alt="${m[2]}" loading="lazy"><h3><span class="symbol">${m[1]}</span>${m[2]}</h3><p>${m[3]}</p>`;card.onclick=()=>openMemory(i);gallery.appendChild(card)});
@@ -51,4 +94,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMemory();if(e.k
 const fw=document.getElementById('flowerwall');flowers.forEach(f=>{let b=document.createElement('button');b.className='flower';b.innerHTML=`<span>${f[0]}</span><b>${f[1]}</b><small>اضغطي لاكتشاف الرسالة</small>`;b.onclick=()=>toast(f[2]);fw.appendChild(b)});
 const gr=document.getElementById('gifts');gifts.forEach((g,i)=>{let b=document.createElement('button');b.className='gift';b.innerHTML=`${['💌','🎀','🧸','🎁'][i]}<small>${g}</small>`;b.onclick=()=>toast(['أشتاق إلى حديثكِ وضحكتكِ وكل تفاصيلكِ.','أعدك أن أسمع أكثر، وأفهم أكثر، وأهتم بالفعل قبل القول.','أنا آسف من قلبي، ولا أريد لمشاعركِ أن تُهمَل.','مفاجأتي لكِ: لكِ وردة افتراضية وقلب يحبكِ.'][i]);gr.appendChild(b)});
 const sl=document.getElementById('secretsList');secrets.forEach((s,i)=>{let d=document.createElement('div');d.className='secret';d.innerHTML=`<b>🔒 رسالة مخفية رقم ${i+1} — اضغطي لفتحها</b><p class="hidden"></p>`;d.onclick=()=>{let p=d.querySelector('p');p.textContent=s;p.classList.remove('hidden');d.style.background='#fff0f4'};sl.appendChild(d)});
+
+/* Scroll choreography, progress and delicate touch details */
+const revealTargets=[...document.querySelectorAll('.section,.hero,.memory,.letter,.music,.footer,.flower,.gift,.secret')];
+revealTargets.forEach((el,i)=>{el.classList.add('reveal');if(el.classList.contains('memory'))el.style.setProperty('--delay',(i%6)*85+'ms')});
+if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});revealTargets.forEach(el=>revealObserver.observe(el))}
+const progress=document.getElementById('readingProgress');
+function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%'}
+window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+let sparkleTick=0;
+document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||Date.now()-sparkleTick<90)return;sparkleTick=Date.now();const s=document.createElement('i');s.className='sparkle';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),2900)},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('button,.memory,.flower,.gift,.secret')){const h=document.createElement('span');h.className='tap-heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=(e.clientX-8)+'px';h.style.top=(e.clientY-8)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),950)}});
+
 </script></body></html>

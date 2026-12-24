@@ -81,8 +81,50 @@ const memories=[['hands','🤝','يد بيد','يدي اختارت يدكِ، و
 const flowers=[['🌹','وردة الحب','أحبكِ حباً لا يحتاج إلى مناسبة.'],['🌷','وردة الاعتذار','سامحيني إن أخطأت، وسأجعل أفعالي أصدق من كلامي.'],['🌸','زهرة البدايات','أتمنى أن نبدأ كل يوم بقلب أهدأ وأحنّ.'],['🌼','زهرة الفرح','ضحكتكِ من الأشياء التي أتمنى ألا تغيب.'],['🪻','زهرة الطمأنينة','أتمنى أن تشعري معي بالأمان والراحة.'],['🌺','زهرة الوعد','سأحاول كل يوم أن أكون أفضل، لا بالكلام وحده.'],['💐','باقة لكِ','لو استطعت لجعلت كل يومكِ ورداً.'],['🪷','زهرة الصبر','مشاعركِ مهمة، وسأحترم وقتكِ ومساحتكِ.']];
 const gifts=['رسالة اشتياق','وعد صغير','اعتذار من القلب','مفاجأة'];
 const secrets=['إذا اشتقتِ لي، تذكري أن هناك قلباً يتمنى قربكِ الآن.','أكثر ما أتمناه أن تكوني مطمئنة وسعيدة، حتى في الأيام الصعبة.','لا أريد أن أربح نقاشاً وأخسركِ؛ أريد أن نفهم بعضنا.','أحب تفاصيلكِ التي قد لا تنتبهين لها أنتِ.'];
-function unlock(){if(document.getElementById('pass').value.trim()==='24/8'){document.getElementById('lock').style.transition='opacity .8s,transform .8s';document.getElementById('lock').style.opacity='0';document.getElementById('lock').style.transform='scale(1.04)';document.getElementById('main').classList.remove('hidden');document.getElementById('flowerBtn').classList.remove('hidden');setTimeout(()=>{document.getElementById('lock').classList.add('hidden');document.getElementById('cinemaIntro').classList.add('show');rain(32);},650);}else{document.getElementById('err').textContent='الرمز غير صحيح… حاولي مرة أخرى يا سما 💗';document.getElementById('lock').animate([{transform:'translateX(0)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'translateX(0)'}],{duration:360});}}\nfunction enterWorld(){document.getElementById('cinemaIntro').classList.remove('show');setTimeout(()=>document.getElementById('cinemaIntro').style.display='none',700);rain(48);document.getElementById('home').scrollIntoView({behavior:'smooth'});}
-document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});function go(id){const target=document.getElementById(id);if(!target)return;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')===\"go('"+id+"')\"));target.scrollIntoView({behavior:'smooth',block:'start'});rain(7);}
+
+function unlock(){
+ const pass=document.getElementById('pass');
+ const lock=document.getElementById('lock');
+ const main=document.getElementById('main');
+ const intro=document.getElementById('cinemaIntro');
+ const err=document.getElementById('err');
+ if(!pass||!lock||!main||!intro||!err){console.error('Missing required page element');return;}
+ if(pass.value.trim()==='24/8'){
+   err.textContent='';
+   lock.style.transition='opacity .65s ease, transform .65s ease';
+   lock.style.opacity='0';
+   lock.style.transform='scale(1.03)';
+   main.classList.remove('hidden');
+   const flowerBtn=document.getElementById('flowerBtn');
+   if(flowerBtn)flowerBtn.classList.remove('hidden');
+   setTimeout(()=>{
+     lock.classList.add('hidden');
+     intro.style.display='grid';
+     intro.classList.add('show');
+     rain(32);
+   },660);
+ }else{
+   err.textContent='الرمز غير صحيح… حاولي مرة أخرى يا سما 💗';
+   lock.animate([{transform:'translateX(0)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'translateX(0)'}],{duration:360});
+   pass.focus();
+ }
+}
+function enterWorld(){
+ const intro=document.getElementById('cinemaIntro');
+ if(intro){intro.classList.remove('show');setTimeout(()=>{intro.style.display='none';},700);}
+ rain(48);
+ const home=document.getElementById('home');
+ if(home)home.scrollIntoView({behavior:'smooth',block:'start'});
+}
+const passInput=document.getElementById('pass');
+if(passInput)passInput.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function go(id){
+ const target=document.getElementById(id);
+ if(!target)return;
+ target.scrollIntoView({behavior:'smooth',block:'start'});
+ rain(7);
+}
+
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add('hidden'),3500)}
 function rain(n=28){const symbols=['🌸','🌹','💗','🌷','❀'];for(let i=0;i<n;i++){let p=document.createElement('span');p.className='petal';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+'vw';p.style.animationDuration=(4+Math.random()*5)+'s';p.style.fontSize=(16+Math.random()*20)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),9500)}}
 const gallery=document.getElementById('gallery');memories.forEach((m,i)=>{let card=document.createElement('article');card.className='memory';card.style.setProperty('--tilt',i%2?'1deg':'-1deg');card.innerHTML=`<img class="photo" src="${IMGS[m[0]]}" alt="${m[2]}" loading="lazy"><h3><span class="symbol">${m[1]}</span>${m[2]}</h3><p>${m[3]}</p>`;card.onclick=()=>openMemory(i);gallery.appendChild(card)});

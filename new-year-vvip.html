@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b0d1d">
+<meta property="og:title" content="بداية عام جديد… وأنتِ أجمل بداياتي">
+<meta property="og:description" content="من وضاح إلى سمائي… ظرف صغير يخفي عالمًا من الورد والذكريات.">
+<title>بداية عام جديد… وأنتِ أجمل بداياتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#310d20;--wine2:#57172f;--wine3:#7d2949;--pink:#e7a9bd;--blush:#f8dce6;--gold:#d9b56f;--gold2:#f3dfaa;--cream:#fff7f2;--muted:#e3c8d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#190812;color:var(--cream);font-family:Cairo,system-ui,sans-serif;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.backdrop{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 20%,#813652 0,transparent 34%),radial-gradient(ellipse at 85% 75%,#5a203b 0,transparent 38%),linear-gradient(145deg,#160711,#351226 55%,#170812)}
+.backdrop:after{content:"";position:absolute;inset:0;opacity:.12;background-image:radial-gradient(#f7dce5 0.6px,transparent .6px);background-size:5px 5px}
+.ambient{position:fixed;inset:auto auto 10% -10%;width:330px;height:330px;border-radius:50%;background:#d77e9e;filter:blur(115px);opacity:.14;pointer-events:none;z-index:-1;animation:drift 13s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(55vw,-20vh) scale(1.25)}}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.serif{font-family:Amiri,serif}.gold{color:var(--gold2)}.eyebrow{font-size:10px;letter-spacing:3px;color:#e9c8d4}
+.gold-btn{border:1px solid #f2dca2;border-radius:999px;padding:13px 24px;color:#321426;background:linear-gradient(120deg,#f4e0ad,#c89b50);font-weight:800;box-shadow:0 9px 30px #c99b4d33;transition:.25s}.gold-btn:hover{transform:translateY(-3px);box-shadow:0 13px 36px #c99b4d66}
+.ghost-btn{border:1px solid #d9b56f88;border-radius:999px;padding:11px 19px;color:#f8e6ec;background:#ffffff0b;transition:.25s}.ghost-btn:hover{background:#ffffff1b;transform:translateY(-2px)}
+#envelopeScreen,#passwordScreen{min-height:100svh;display:grid;place-items:center;padding:25px}
+.intro-card{width:min(100%,520px);padding:34px 25px;text-align:center;border:1px solid #d9b56f66;border-radius:28px;background:linear-gradient(145deg,#fff9f011,#fff9f005);box-shadow:0 35px 100px #0008;backdrop-filter:blur(17px);position:relative;overflow:hidden}
+.intro-card:before{content:"";position:absolute;inset:9px;border:1px solid #d9b56f38;border-radius:21px;pointer-events:none}
+.brandmark{font:28px Amiri,serif;color:var(--gold2);letter-spacing:2px}.intro-title{font:700 clamp(34px,8vw,48px)/1.3 Amiri,serif;margin:13px 0}.intro-copy{color:#e8d2da;line-height:2.1;font-size:14px;max-width:390px;margin:0 auto 20px}
+.envelope-stage{height:250px;display:grid;place-items:center;perspective:900px;margin:15px auto 20px}
+.envelope{position:relative;width:min(310px,78vw);height:190px;border:1px solid #e5bd79;border-radius:8px 8px 14px 14px;background:linear-gradient(145deg,#8a3152,#51172f);box-shadow:0 24px 55px #0007;cursor:pointer;transition:transform .45s}
+.envelope:hover{transform:translateY(-7px) rotate(-1deg)}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.5%,#b65d7a 50%,transparent 50.7%),linear-gradient(-32deg,transparent 49.5%,#a94a6a 50%,transparent 50.7%);border-radius:0 0 12px 12px}
+.flap{position:absolute;top:0;left:0;width:100%;height:60%;background:linear-gradient(140deg,#b95b79,#70223f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s cubic-bezier(.2,.75,.2,1);z-index:3;border-top:1px solid #f1d49c}
+.seal{position:absolute;z-index:4;left:50%;top:58%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#f7d9a0,#a86c36);color:#5b1933;font-size:23px;box-shadow:0 4px 18px #0006;transition:.4s}
+.letter-slip{position:absolute;z-index:2;left:8%;right:8%;top:13%;height:78%;background:linear-gradient(145deg,#fff8f1,#f1dce0);color:#5a2038;border-radius:5px;display:grid;place-items:center;padding:15px;transition:transform .8s .1s;box-shadow:0 3px 15px #0003}
+.letter-slip b{font:700 25px Amiri,serif}.letter-slip small{font-size:11px;color:#87516a}
+.envelope.opened .flap{transform:rotateX(180deg);z-index:1}.envelope.opened .letter-slip{transform:translateY(-95px)}.envelope.opened .seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.hint-line{font-size:11px;color:#d9b9c6;margin-top:14px}
+.pass-input{width:min(100%,260px);padding:13px 15px;text-align:center;letter-spacing:4px;border:1px solid #d9b56f88;border-radius:13px;background:#fff;color:#39152a;margin:12px 0}
+.error{height:23px;color:#ffc4d3;font-size:12px}
+#world{animation:fade .9s ease}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+nav{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px clamp(14px,5vw,65px);background:#1b0915d9;backdrop-filter:blur(18px);border-bottom:1px solid #d9b56f2b}
+.nav-brand{font:23px Amiri,serif;color:var(--gold2)}.nav-sub{font-size:10px;color:#d9bac7}
+.hero{min-height:83svh;display:grid;place-items:center;text-align:center;padding:75px 20px 85px;position:relative;overflow:hidden}
+.hero-inner{max-width:850px}.date-chip{display:inline-block;border:1px solid #d9b56f88;border-radius:99px;padding:8px 17px;color:#f0dba9;font-size:11px}
+.hero h1{font:700 clamp(43px,9vw,88px)/1.27 Amiri,serif;margin:23px 0 12px;text-shadow:0 12px 45px #0008}.hero h1 span{color:#f0b9cc}
+.hero p{max-width:620px;margin:0 auto 25px;color:#e7ccd7;line-height:2.2;font-size:14px}
+.hero-orb{position:absolute;color:#f1d69a;opacity:.7;animation:twinkle 3s ease-in-out infinite alternate}.hero-orb:nth-child(1){top:20%;left:12%}.hero-orb:nth-child(2){top:35%;right:13%;animation-delay:1s}.hero-orb:nth-child(3){bottom:19%;left:23%;animation-delay:1.7s}@keyframes twinkle{to{opacity:.15;transform:scale(.55) rotate(35deg)}}
+section{max-width:1120px;margin:auto;padding:72px 20px}.section-head{text-align:center;margin-bottom:30px}.kicker{font-size:10px;letter-spacing:3px;color:var(--gold)}h2{font:700 clamp(31px,6vw,47px) Amiri,serif;color:#fff0e8;margin:8px 0}.section-head p{font-size:13px;color:#d9bfca;line-height:2;margin:0 auto;max-width:620px}
+.panel{border:1px solid #d9b56f55;border-radius:25px;padding:25px;background:linear-gradient(135deg,#702744a8,#2a1020e8);box-shadow:0 22px 65px #0004}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:720px;margin:25px auto 15px}.counter{padding:18px 6px;border:1px solid #d9b56f55;border-radius:17px;background:#ffffff0b;text-align:center}.counter b{display:block;font:700 clamp(30px,7vw,47px) Amiri,serif;color:var(--gold2);direction:ltr}.counter small{font-size:11px;color:#e9ced8}
+.caption{text-align:center;color:#f2dce5;font-size:13px;line-height:2}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat{border:1px solid #f0d8e02e;border-radius:18px;padding:22px;background:#ffffff08}.stat strong{display:block;font:700 36px Amiri;color:var(--gold2);direction:ltr}.stat span{font-size:12px;color:#f1dbe4}.stat p{font-size:12px;color:#d8bdc8;line-height:2;margin-bottom:0}
+.timeline{max-width:760px;margin:auto;position:relative}.timeline:before{content:"";position:absolute;right:17px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),#d98ca855)}
+.moment{position:relative;margin-bottom:15px;padding:19px 52px 19px 18px;border:1px solid #d9b56f35;border-radius:17px;background:#ffffff09}.moment:before{content:"✿";position:absolute;right:8px;top:18px;color:var(--gold);font-size:21px}.moment h3{font:700 23px Amiri;color:#f4d9e4;margin:0}.moment p{font-size:12px;color:#ddc4ce;line-height:2;margin:5px 0 0}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.quote{padding:23px 19px;border:1px solid #d9b56f4a;border-radius:19px;background:linear-gradient(140deg,#fff2,#ffffff08);font:700 22px/1.9 Amiri;text-align:center;color:#f8e6df;transition:.3s}.quote:hover{transform:translateY(-5px);background:#d98ca822}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.photo-card{border:1px solid #d9b56f66;border-radius:18px;padding:10px;background:linear-gradient(145deg,#fff2,#ffffff08);text-align:center;transition:.35s;cursor:pointer}.photo-card:hover{transform:translateY(-7px) rotate(.4deg);box-shadow:0 18px 38px #0005}.photo-frame{height:175px;border:1px dashed #d9b56f99;border-radius:12px;background:radial-gradient(circle,#79334f,#2b1020);display:grid;place-items:center;color:#f0c8d6;font-size:35px;overflow:hidden}.photo-frame img{width:100%;height:100%;object-fit:cover}.photo-card b{display:block;font:21px Amiri;color:#f2d9e3;margin-top:8px}.photo-card small{font-size:10px;color:#c9aab8}
+.video-frame{max-width:780px;margin:auto;border:1px solid #d9b56f66;border-radius:23px;padding:11px;background:#ffffff0b}.video-placeholder{aspect-ratio:16/9;border-radius:15px;background:radial-gradient(circle at 50% 35%,#86425e,#25101e 70%);display:grid;place-items:center;text-align:center;padding:20px;color:#f1dce5}.video-placeholder b{font:28px Amiri}.video-placeholder span{font-size:12px;line-height:2}
+.flower-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.flower-card{border:1px solid #d9b56f55;border-radius:19px;background:linear-gradient(145deg,#fff2,#ffffff08);padding:17px 10px;text-align:center;color:#f8e6ec;transition:.3s;min-height:145px}.flower-card:hover{transform:translateY(-6px);background:#d98ca822;box-shadow:0 14px 32px #0004}.flower-card span{display:block;font-size:37px;filter:drop-shadow(0 4px 8px #0005);transition:.4s}.flower-card:hover span{transform:rotate(-12deg) scale(1.18)}.flower-card b{display:block;font:20px Amiri;color:var(--gold2);margin:5px 0}.flower-card small{font-size:10px;color:#e0c4d0}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}.control{border:1px solid #d9b56f66;border-radius:999px;padding:10px 16px;background:#ffffff0b;color:#f5dce5;transition:.25s}.control:hover,.control.active{background:linear-gradient(120deg,#e7b6c8,#c994a9);color:#321426;transform:translateY(-2px)}
+.game{max-width:760px;margin:auto;text-align:center}.game-board{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:420px;margin:20px auto}.tile{aspect-ratio:1;border:1px solid #d9b56f77;border-radius:14px;background:linear-gradient(145deg,#6c2946,#351226);color:#f2d59c;font-size:24px;transition:.25s}.tile:hover{transform:scale(1.05);box-shadow:0 0 20px #e7b6c844}.tile.found{background:linear-gradient(145deg,#f1d99d,#c79650);color:#38162b}.progress{font-size:13px;color:#efd9e2}.reward{margin:17px auto 0;padding:23px;border:1px solid var(--gold);border-radius:18px;background:#fff1;color:#fff1e7;line-height:2}
+.letter-final{max-width:760px;margin:auto;text-align:center;padding:32px;border:1px solid #d9b56f77;border-radius:25px;background:linear-gradient(145deg,#fff2,#ffffff08)}.letter-final p{font:22px/2.1 Amiri;color:#f5e1e7}
+footer{text-align:center;padding:32px 15px 48px;border-top:1px solid #d9b56f25;color:#cbaebb;font-size:11px}footer b{display:block;font:25px Amiri;color:var(--gold2)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100% - 30px);padding:13px 18px;border:1px solid #d9b56f88;border-radius:15px;background:#3a1429f2;color:#fff0e7;box-shadow:0 15px 45px #0008;text-align:center;font-size:12px}
+.float-tools{position:fixed;bottom:18px;left:16px;z-index:20;display:flex;flex-direction:column;gap:9px}.float-tools button{width:46px;height:46px;border-radius:50%;border:1px solid #d9b56f99;background:#42172e;color:#f5dce5;font-size:19px;box-shadow:0 9px 25px #0007}
+.petal{position:fixed;top:-35px;z-index:40;pointer-events:none;animation:fall linear forwards;filter:drop-shadow(0 3px 5px #0004)}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(var(--spin));opacity:0}}
+.bloom{position:fixed;z-index:39;pointer-events:none;font-size:22px;animation:bloom 1.25s ease-out forwards}@keyframes bloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-130%) scale(1.5) rotate(25deg)}}
+#cinemaMode{position:fixed;inset:0;z-index:60;background:#08040a;display:none;place-items:center;text-align:center;padding:25px}#cinemaMode.show{display:grid}#cinemaMode .cinema-copy{max-width:700px;font:700 clamp(35px,7vw,65px)/1.5 Amiri;color:#f4d9a1;text-shadow:0 0 35px #c17c9b}#cinemaMode button{position:absolute;top:22px;left:22px}
+@media(max-width:700px){section{padding:58px 16px}.two-col{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.photo-frame{height:145px}.flower-grid{grid-template-columns:repeat(2,1fr)}.quotes{grid-template-columns:1fr}.counter-grid{gap:6px}.counter{padding:15px 3px}.game-board{gap:6px}.intro-card{padding:30px 19px}}
+@media(max-width:380px){.photo-frame{height:120px}.nav-sub{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="backdrop"></div><div class="ambient"></div>
+<div id="envelopeScreen">
+ <div class="intro-card">
+  <div class="brandmark">وضاح ♥ سمائي</div><div class="eyebrow">A NEW YEAR LETTER · 2027</div>
+  <h1 class="intro-title">رسالة صغيرة…<br><span class="gold">لعالمٍ كبير في قلبي</span></h1>
+  <p class="intro-copy">قبل أن تبدأ الحكاية الجديدة، هناك ظرف صغير ينتظر أن تفتحيه يا سمائي.</p>
+  <div class="envelope-stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الظرف"><div class="letter-slip"><div><b>إلى سمائي</b><br><small>رسالة من وضاح مع بداية عام جديد</small></div></div><div class="flap"></div><div class="seal">♥</div></div></div>
+  <button class="gold-btn" id="openEnvelope">افتحي الظرف ♡</button><div class="hint-line">اضغطي على الظرف لتبدأ المفاجأة</div>
+ </div>
+</div>
+<div id="passwordScreen" class="hidden">
+ <div class="intro-card"><div class="brandmark">W ♥ S</div><div class="eyebrow">ONLY YOU CAN OPEN THIS</div>
+  <h1 class="intro-title">إلى سمائي…</h1><p class="intro-copy">وصلتِ إلى باب عالمنا الصغير. أدخلي كلمة السر التي بيننا لتكملي الرحلة.</p>
+  <input class="pass-input" id="password" type="password" inputmode="text" autocomplete="off" placeholder="كلمة المرور" aria-label="كلمة المرور">
+  <div><button class="gold-btn" id="unlock">افتحي عالمنا الخاص</button></div><div class="error" id="error" aria-live="polite"></div>
+  <div class="brandmark" style="font-size:19px">من وضاح إلى سمائي</div>
+ </div>
+</div>
+<main id="world" class="hidden">
+ <nav><div class="nav-brand">وضاح ♥ سمائي</div><div class="nav-sub">حكاية صغيرة… وبداية أجمل</div><button class="ghost-btn" onclick="toggleCinema()">وضع السينما ✦</button></nav>
+ <header class="hero" id="home"><span class="hero-orb">✧</span><span class="hero-orb">✦</span><span class="hero-orb">✧</span>
+  <div class="hero-inner"><div class="date-chip">✦ 01 · 01 · 2027 · عام جديد ✦</div>
+   <h1>بداية عام جديد…<br><span>وأنتِ أجمل بداياتي</span></h1>
+   <p>يا سمائي، لا أريدها مجرد سنة جديدة في التقويم؛ أريدها صفحة أخرى نكتب فيها حكايتنا، ونترك للأيام أجمل ما في قلوبنا.</p>
+   <button class="gold-btn" onclick="document.getElementById('countdown').scrollIntoView({behavior:'smooth'})">ابدئي رحلتكِ معي ♡</button>
+  </div>
+ </header>
+ <section id="countdown"><div class="section-head"><div class="kicker">THE FIRST MOMENT</div><h2>نعدّ للحظة جديدة</h2><p>كل ثانية تقرّبنا من بداية عام أتمنى أن يكون مليئًا بالطمأنينة والفرح.</p></div>
+  <div class="counter-grid"><div class="counter"><b id="cdDays">00</b><small>يوم</small></div><div class="counter"><b id="cdHours">00</b><small>ساعة</small></div><div class="counter"><b id="cdMins">00</b><small>دقيقة</small></div><div class="counter"><b id="cdSecs">00</b><small>ثانية</small></div></div>
+  <div class="caption" id="countCaption">إلى بداية 1 يناير 2027… وأجمل ما في البداية أنكِ فيها.</div>
+ </section>
+ <section><div class="section-head"><div class="kicker">OUR TIME</div><h2>كم مضى من حكايتنا؟</h2><p>كل يوم منذ البداية له مكانه، وكل لحظة تحمل ذكرى تستحق أن تبقى.</p></div>
+  <div class="panel"><div class="two-col">
+   <div class="stat"><strong id="relationshipDays">—</strong><span>يوم منذ بداية علاقتنا · 18 أغسطس</span><p>منذ ذلك اليوم صار للتفاصيل معنى مختلف، وصارت الأيام تحمل اسمكِ في مكان ما من قلبي.</p></div>
+   <div class="stat"><strong id="confessionDays">—</strong><span>يوم منذ الاعتراف بالحب · 24 أغسطس</span><p>اليوم الذي صار فيه الكلام واضحًا، وقلت لكِ ما كان قلبي يعرفه من قبل.</p></div>
+  </div><p class="caption" style="margin:18px 0 0">العداد يحسب الأيام تلقائيًا، وسنثبت سنة البداية النهائية عند تأكيدها.</p></div>
+ </section>
+ <section><div class="section-head"><div class="kicker">OUR CHAPTERS</div><h2>محطات من حكايتنا</h2><p>بعض البدايات لا تحتاج ضجيجًا… يكفي أنها غيّرت كل شيء.</p></div>
+  <div class="timeline"><article class="moment"><h3>18 أغسطس · البداية</h3><p>اليوم الذي بدأت فيه حكايتنا، دون أن أعرف كم ستصبحين قريبة من قلبي.</p></article><article class="moment"><h3>24 أغسطس · الاعتراف</h3><p>اليوم الذي صار فيه الكلام واضحًا، وقلت لكِ ما كنت أشعر به.</p></article><article class="moment"><h3>01 يناير 2027 · صفحة جديدة</h3><p>عام جديد، وأمنية واحدة تتكرر: أن تكون أيامكِ ألطف، وأن يبقى بيننا الود.</p></article></div>
+ </section>
+ <section><div class="section-head"><div class="kicker">WORDS I SAVED FOR YOU</div><h2>كلمات تشبه ما في قلبي</h2><p>كل عبارة بطاقة صغيرة؛ مرّري المؤشر عليها أو اضغطي لتضيء.</p></div>
+  <div class="quotes"><div class="quote">«تفاءلتُ بالخير… فوجدتُكِ!»</div><div class="quote">«لن أنسى اليوم الذي بدأت فيه الحديث معكِ، دون أن أعلم أنني سأحبكِ كثيرًا.»</div><div class="quote">«فما رأيتُ أعزَّ منكِ في قلبي، وما رغبتُ في أحدٍ سواكِ.»</div><div class="quote">«مهما حدث بيننا، أريد منكِ ألّا تنسي طريق العودة إلى قلبي.»</div><div class="quote">«كانت لتكون سنةً عادية كالبقية، لكن معرفتكِ أنقذتها.»</div><div class="quote">«سينتهي عام أحببتكِ فيه كثيرًا، وسيبدأ عام جديد لا أرى فيه سواكِ.»</div></div>
+ </section>
+ <section><div class="section-head"><div class="kicker">OUR MOMENTS</div><h2>صور تنتظر حكاياتها</h2><p>جهزت لكِ إطارات تفاعلية. سنستبدلها بصوركما الأصلية عندما ترسلها، مع الحفاظ على الصور كما هي.</p></div>
+  <div class="gallery" id="gallery">
+   <div class="photo-card" onclick="toast('هذه المساحة جاهزة لأول صورة من ذكرياتنا ♡')"><div class="photo-frame">♡</div><b>أول ذكرى</b><small>صورة أصلية قريبًا</small></div>
+   <div class="photo-card" onclick="toast('هنا سنحفظ تفصيلًا تحبينه 🌸')"><div class="photo-frame">✿</div><b>تفصيل أحبّه</b><small>صورة أصلية قريبًا</small></div>
+   <div class="photo-card" onclick="toast('هذه البطاقة تنتظر ضحكتكِ ✨')"><div class="photo-frame">✧</div><b>ضحكتكِ</b><small>صورة أصلية قريبًا</small></div>
+   <div class="photo-card" onclick="toast('ذكرى لا نريد لها أن تغيب ❦')"><div class="photo-frame">❦</div><b>لحظة لا تُنسى</b><small>صورة أصلية قريبًا</small></div>
+   <div class="photo-card" onclick="toast('سنضع هنا صورة وحكاية صغيرة 💗')"><div class="photo-frame">♡</div><b>حكاية أخرى</b><small>صورة أصلية قريبًا</small></div>
+   <div class="photo-card" onclick="toast('وإلى ما لا نهاية…')"><div class="photo-frame">✦</div><b>إلى ما لا نهاية</b><small>صورة أصلية قريبًا</small></div>
+  </div>
+ </section>
+ <section><div class="section-head"><div class="kicker">THE ROSE GARDEN</div><h2>حديقة ورد لسمائي</h2><p>كل زهرة تخفي كلمة. اضغطي عليها لتفتحي رسالتها، واجمعي باقة من اللحظات.</p></div>
+  <div class="flower-grid" id="flowerGrid"></div>
+  <div class="controls"><button class="control" onclick="petalRain(24)">مطر بتلات الورد 🌸</button><button class="control" onclick="bloomBurst(event)">باقة مفاجأة 💐</button><button class="control" onclick="toast('أنتِ أجمل زهرة في هذه الحديقة يا سمائي 🌹')">رسالة من الحديقة ♡</button></div>
+ </section>
+ <section><div class="section-head"><div class="kicker">A LITTLE FILM</div><h2>مشهد من حكايتنا</h2><p>مكان مخصص لفيديوكما؛ سنضيف الفيديو الذي سترسله لاحقًا بإطار سينمائي أنيق.</p></div>
+  <div class="video-frame"><div class="video-placeholder"><div><b>مساحة فيلم الذكريات</b><br><span>هنا سيظهر الفيديو الخاص بكما — مع زر تشغيل وإيقاف وشاشة سينمائية.</span></div></div></div>
+ </section>
+ <section><div class="section-head"><div class="kicker">SECRET GARDEN GAME</div><h2>مهمة النجوم الخمس</h2><p>هناك خمس زهرات سرية بين هذه المربعات. اعثري عليها كلها لتفتحي الرسالة الأخيرة. كل محاولة تكشف لكِ إشارة.</p></div>
+  <div class="panel game"><div class="progress">الرموز التي اكتشفتِها: <b id="gameScore">0</b> / 5</div><div class="game-board" id="gameBoard"></div><div class="progress" id="gameHint">اختاري مربعًا… بعض الأسرار تحب من يبحث عنها بهدوء ♡</div><div id="gameReward" class="reward hidden"><div class="serif gold" style="font-size:29px">وجدتِ كل الورد يا سمائي</div>إذا وصلتِ إلى هنا، فأنتِ تعرفين أن أجمل الأشياء ليست دائمًا كبيرة؛ أحيانًا تكون تفصيلة صغيرة، كلمة صادقة، أو قلبًا يحاول أن يكون أفضل. أتمنى أن تحمل لكِ السنة الجديدة راحة تليق بكِ، وفرحًا يملأ أيامكِ. شكرًا لأنكِ جزء من حكايتي. — وضاح ♥</div></div>
+ </section>
+ <section><div class="section-head"><div class="kicker">ONE LAST THING</div><h2>قبل أن تبدأ السنة…</h2></div><div class="letter-final"><div class="brandmark">إلى سمائي</div><p>لا أعرف ماذا تخبئ لنا الأيام، لكنني أتمنى أن تكون هذه السنة أخفّ على قلبكِ، وأجمل في تفاصيلها. إن أخطأت، أتعلم. وإن تعبتِ، أتمنى أن تجدي في الكلام الطيب مساحة آمنة. كل عام وأنتِ بخير، وكل عام وأنتِ أجمل بداياتي.</p><div class="brandmark">من وضاح، بكل محبة ♡</div></div></section>
+ <footer><b>W ♥ S</b>صُنعت هذه الصفحة بحب · 01.01.2027</footer>
+</main>
+<div class="float-tools hidden" id="floatTools"><button title="ورود متساقطة" onclick="petalRain(18)">🌹</button><button title="قلب" onclick="heartBurst(event)">♡</button><button title="حديقة الورد" onclick="document.getElementById('flowerGrid').scrollIntoView({behavior:'smooth'})">✿</button></div>
+<div id="cinemaMode"><button class="ghost-btn" onclick="toggleCinema()">إغلاق ✕</button><div class="cinema-copy">كل عام وأنتِ أجمل بداياتي يا سمائي</div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const PASSWORD="1/1";
+// The relationship year is provisional until Waddah confirms it. The calendar days/months are confirmed.
+const RELATIONSHIP_YEAR=2026;
+const relationshipStart=new Date(RELATIONSHIP_YEAR,7,18,0,0,0);
+const confessionStart=new Date(RELATIONSHIP_YEAR,7,24,0,0,0);
+const newYear=new Date(2027,0,1,0,0,0);
+const $=id=>document.getElementById(id);
+function revealEnvelope(){const env=$("envelope");env.classList.add("opened");$("openEnvelope").textContent="الرسالة تنتظركِ…";setTimeout(()=>{$("envelopeScreen").classList.add("hidden");$("passwordScreen").classList.remove("hidden");$("password").focus()},1050);petalRain(16)}
+$("openEnvelope").addEventListener("click",revealEnvelope);$("envelope").addEventListener("click",revealEnvelope);$("envelope").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();revealEnvelope()}});
+function unlock(){if($("password").value.trim()===PASSWORD){$("passwordScreen").classList.add("hidden");$("world").classList.remove("hidden");$("floatTools").classList.remove("hidden");petalRain(35);updateCounters();setInterval(updateCounters,1000);initFlowers();initGame()}else{$("error").textContent="كلمة المرور غير صحيحة… حاولي مرة أخرى يا سمائي 💗";$("password").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:330});$("password").focus()}}
+$("unlock").addEventListener("click",unlock);$("password").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+function daysSince(date){return Math.max(0,Math.floor((Date.now()-date.getTime())/86400000))}
+function updateCounters(){let diff=Math.max(0,newYear.getTime()-Date.now());let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$("cdDays").textContent=String(d).padStart(2,"0");$("cdHours").textContent=String(h).padStart(2,"0");$("cdMins").textContent=String(m).padStart(2,"0");$("cdSecs").textContent=String(s).padStart(2,"0");$("countCaption").textContent=diff===0?"بدأ عام 2027… وكل عام وأنتِ أجمل بداياتي.":"إلى بداية 1 يناير 2027… وأجمل ما في البداية أنكِ فيها."; $("relationshipDays").textContent=daysSince(relationshipStart).toLocaleString("ar");$("confessionDays").textContent=daysSince(confessionStart).toLocaleString("ar")}
+const flowerData=[["🌹","وردة الحب","أحبكِ حبًا لا يحتاج إلى مناسبة."],["🌷","وردة الاعتذار","سامحيني إن أخطأت، وسأجعل أفعالي أصدق من كلامي."],["🌸","زهرة البدايات","أتمنى أن نبدأ كل يوم بقلب أهدأ وأحنّ."],["🌼","زهرة الفرح","ضحكتكِ من الأشياء التي أتمنى ألا تغيب."],["🪻","زهرة الطمأنينة","أتمنى أن تشعري معي بالأمان والراحة."],["🌺","زهرة الوعد","سأحاول كل يوم أن أكون أفضل، لا بالكلام وحده."],["💐","باقة لكِ","لو استطعت لجعلت كل يومكِ وردًا."],["🪷","زهرة الصبر","مشاعركِ مهمة، وسأحترم وقتكِ ومساحتكِ."]];
+function initFlowers(){const grid=$("flowerGrid");if(grid.dataset.ready)return;grid.dataset.ready="1";flowerData.forEach(([emoji,title,msg])=>{const b=document.createElement("button");b.className="flower-card";b.innerHTML="<span>"+emoji+"</span><b>"+title+"</b><small>اضغطي لاكتشاف الرسالة</small>";b.addEventListener("click",()=>{toast(msg);b.querySelector("span").textContent="✨";setTimeout(()=>b.querySelector("span").textContent=emoji,900);bloomAt(b)});grid.appendChild(b)})}
+const secretSlots=[2,6,9,16,22];let found=new Set();
+function initGame(){const board=$("gameBoard");if(board.dataset.ready)return;board.dataset.ready="1";for(let i=0;i<25;i++){const b=document.createElement("button");b.className="tile";b.textContent="✧";b.setAttribute("aria-label","مربع "+(i+1));b.addEventListener("click",()=>pickTile(i,b));board.appendChild(b)}}
+function pickTile(i,b){if(b.disabled)return;b.disabled=true;if(secretSlots.includes(i)){found.add(i);b.classList.add("found");b.textContent="🌸";$("gameHint").textContent=["يا سلام… عثرتِ على زهرة سرية!","اقتربتِ من الحديقة المخفية…","قلبكِ يعرف طريقه إلى الأسرار."][Math.min(found.size-1,2)];petalRain(7)}else{b.textContent=["♡","✦","·"][i%3];b.style.opacity=".48";$("gameHint").textContent="ليست هنا… لكنكِ تقتربين. جرّبي مربعًا آخر."} $("gameScore").textContent=found.size;if(found.size===5){$("gameHint").textContent="اكتملت الباقة السرية!";$("gameReward").classList.remove("hidden");petalRain(40);$("gameReward").scrollIntoView({behavior:"smooth",block:"center"})}}
+function toast(message){const el=$("toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add("hidden"),3300)}
+function petalRain(n=20){const symbols=["🌹","🌸","🌷","✿","❀","💗"];for(let i=0;i<n;i++){const p=document.createElement("span");p.className="petal";p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+"vw";p.style.fontSize=(14+Math.random()*22)+"px";p.style.animationDuration=(5+Math.random()*5)+"s";p.style.setProperty("--drift",(Math.random()*180-90)+"px");p.style.setProperty("--spin",(Math.random()*600-300)+"deg");document.body.appendChild(p);setTimeout(()=>p.remove(),11000)}}
+function bloomAt(el){const r=el.getBoundingClientRect();const b=document.createElement("span");b.className="bloom";b.textContent="🌸";b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.top+r.height/2)+"px";document.body.appendChild(b);setTimeout(()=>b.remove(),1300)}
+function bloomBurst(e){petalRain(32);if(e&&e.currentTarget)bloomAt(e.currentTarget);toast("باقة ورد كاملة لسمائي 💐")}
+function heartBurst(e){for(let i=0;i<9;i++){const h=document.createElement("span");h.className="bloom";h.textContent=i%2?"♡":"💗";h.style.left=((e.clientX||window.innerWidth/2)+(Math.random()-.5)*100)+"px";h.style.top=((e.clientY||window.innerHeight-30)+(Math.random()-.5)*70)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),1300)}}
+function toggleCinema(){$("cinemaMode").classList.toggle("show");if($("cinemaMode").classList.contains("show"))petalRain(14)}
+document.addEventListener("click",e=>{if(e.target.closest("button,.photo-card,.quote")){const h=document.createElement("span");h.className="bloom";h.textContent=["♡","✦","🌸"][Math.floor(Math.random()*3)];h.style.left=e.clientX+"px";h.style.top=e.clientY+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),1300)}});
+</script>
+</body></html>

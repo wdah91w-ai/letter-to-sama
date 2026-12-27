@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b0d1d">
 <meta property="og:title" content="بداية عام جديد… وأنتِ أجمل بداياتي">
-<meta property="og:description" content="من وضاح إلى سمائي… ظرف صغير يخفي عالمًا من الورد والذكريات.">
+<meta property="og:description" content="من وضاح إلى سما… ظرف صغير يخفي عالمًا من الورد والذكريات.">
 <title>بداية عام جديد… وأنتِ أجمل بداياتي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -64,33 +64,51 @@ footer{text-align:center;padding:32px 15px 48px;border-top:1px solid #d9b56f25;c
 @media(max-width:700px){section{padding:58px 16px}.two-col{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.photo-frame{height:145px}.flower-grid{grid-template-columns:repeat(2,1fr)}.quotes{grid-template-columns:1fr}.counter-grid{gap:6px}.counter{padding:15px 3px}.game-board{gap:6px}.intro-card{padding:30px 19px}}
 @media(max-width:380px){.photo-frame{height:120px}.nav-sub{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.final-gift{position:relative;isolation:isolate;overflow:hidden;max-width:790px;margin:auto;padding:38px 24px;border:1px solid #e4c17c99;border-radius:30px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#b85d7c55,transparent 55%),linear-gradient(145deg,#67233f,#24101f 80%);box-shadow:0 30px 90px #0006,inset 0 1px #fff3}
+.gift-glow{position:absolute;z-index:-1;width:260px;height:260px;left:50%;top:0;transform:translateX(-50%);border-radius:50%;background:#f1c5d7;filter:blur(100px);opacity:.15;pointer-events:none}
+.gift-seal{display:grid;place-items:center;width:82px;height:82px;margin:0 auto 15px;border:1px solid #f5dda2;border-radius:50%;background:radial-gradient(circle at 30% 25%,#f7e2b0,#9c6638);color:#571b35;font-size:38px;box-shadow:0 0 0 9px #d9b56f12,0 0 45px #e4c17c55;animation:sealPulse 2.8s ease-in-out infinite}
+@keyframes sealPulse{50%{box-shadow:0 0 0 15px #d9b56f08,0 0 60px #e4c17c88;transform:scale(1.04)}}
+.gift-title{font:700 30px Amiri,serif;color:#f6dfaa}.gift-intro{font-size:13px;color:#e6cbd5;line-height:2;margin:7px 0 20px}
+.gift-letter{max-width:650px;margin:28px auto 0;padding:25px 22px;border:1px solid #e4c17c77;border-radius:22px;background:linear-gradient(145deg,#fff2,#ffffff08);animation:fade .8s ease}
+.gift-kicker{font-size:10px;letter-spacing:3px;color:var(--gold2)}.gift-letter h3{font:700 31px Amiri;color:#f4d9a1;margin:12px 0}
+.gift-letter p{font:21px/2.15 Amiri;color:#f5e2e8;margin:12px 0}.gift-sign{font:25px Amiri;color:var(--gold2);margin:20px 0}
+.promise-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:22px 0 12px}
+.promise-reveal{min-height:62px;display:grid;place-items:center;padding:15px;margin:12px 0 20px;border-radius:15px;background:#d9b56f12;border:1px dashed #d9b56f88;color:#f8dfb0;font:20px/1.8 Amiri}
+#envelopeScreen .intro-card{border-radius:32px;background:radial-gradient(ellipse at 50% 0%,#d99ab52b,transparent 45%),linear-gradient(145deg,#fff9f015,#fff9f006);box-shadow:0 35px 110px #0009,0 0 55px #d9b56f12}
+#envelopeScreen .intro-title{font-size:clamp(39px,9vw,55px);text-shadow:0 8px 30px #0007}
+#passwordScreen .intro-card{background:radial-gradient(ellipse at 50% 0%,#d99ab52b,transparent 45%),linear-gradient(145deg,#fff9f015,#fff9f006)}
+#passwordScreen .pass-input{height:52px;font-size:20px;letter-spacing:5px;box-shadow:0 10px 28px #0002}
+#passwordScreen .intro-copy{max-width:340px}
+@media(max-width:600px){.final-gift{padding:30px 16px}.gift-letter{padding:20px 15px}.gift-letter p{font-size:19px}.gift-letter h3{font-size:27px}}
+
 </style>
 </head>
 <body>
 <div class="backdrop"></div><div class="ambient"></div>
 <div id="envelopeScreen">
  <div class="intro-card">
-  <div class="brandmark">وضاح ♥ سمائي</div><div class="eyebrow">A NEW YEAR LETTER · 2027</div>
-  <h1 class="intro-title">رسالة صغيرة…<br><span class="gold">لعالمٍ كبير في قلبي</span></h1>
-  <p class="intro-copy">قبل أن تبدأ الحكاية الجديدة، هناك ظرف صغير ينتظر أن تفتحيه يا سمائي.</p>
-  <div class="envelope-stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الظرف"><div class="letter-slip"><div><b>إلى سمائي</b><br><small>رسالة من وضاح مع بداية عام جديد</small></div></div><div class="flap"></div><div class="seal">♥</div></div></div>
-  <button class="gold-btn" id="openEnvelope">افتحي الظرف ♡</button><div class="hint-line">اضغطي على الظرف لتبدأ المفاجأة</div>
+  <div class="brandmark">وضاح ♥ سما</div><div class="eyebrow">A PRIVATE LETTER · FROM WADDAH TO SAMA</div>
+  <h1 class="intro-title">إلى سما…<br><span class="gold">افتحيها على مهل</span></h1>
+  <p class="intro-copy">يا سما، جهزت لكِ هالرسالة من قلبي. خذي وقتك وافتحيها… كل تفصيلة فيها اخترتها عشانك.</p>
+  <div class="envelope-stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الظرف"><div class="letter-slip"><div><b>إلى سما</b><br><small>رسالة من وضاح مع بداية عام جديد</small></div></div><div class="flap"></div><div class="seal">♥</div></div></div>
+  <button class="gold-btn" id="openEnvelope">افتحي الظرف ♡</button><div class="hint-line">اضغطي على الختم الذهبي… والباقي عليّ</div>
  </div>
 </div>
 <div id="passwordScreen" class="hidden">
  <div class="intro-card"><div class="brandmark">W ♥ S</div><div class="eyebrow">ONLY YOU CAN OPEN THIS</div>
-  <h1 class="intro-title">إلى سمائي…</h1><p class="intro-copy">وصلتِ إلى باب عالمنا الصغير. أدخلي كلمة السر التي بيننا لتكملي الرحلة.</p>
+  <h1 class="intro-title">إلى سما…</h1><p class="intro-copy">باقي خطوة واحدة وتدخلين عالمنا الصغير. اكتبي الرمز اللي بيننا، وخلي المفاجأة تكمل.</p>
   <input class="pass-input" id="password" type="password" inputmode="text" autocomplete="off" placeholder="كلمة المرور" aria-label="كلمة المرور">
-  <div><button class="gold-btn" id="unlock">افتحي عالمنا الخاص</button></div><div class="error" id="error" aria-live="polite"></div>
-  <div class="brandmark" style="font-size:19px">من وضاح إلى سمائي</div>
+  <div><button class="gold-btn" id="unlock">افتحي رسالتي يا سما</button></div><div class="error" id="error" aria-live="polite"></div>
+  <div class="brandmark" style="font-size:19px">من وضاح إلى سما</div>
  </div>
 </div>
 <main id="world" class="hidden">
- <nav><div class="nav-brand">وضاح ♥ سمائي</div><div class="nav-sub">حكاية صغيرة… وبداية أجمل</div><button class="ghost-btn" onclick="toggleCinema()">وضع السينما ✦</button></nav>
+ <nav><div class="nav-brand">وضاح ♥ سما</div><div class="nav-sub">حكاية صغيرة… وبداية أجمل</div><button class="ghost-btn" onclick="toggleCinema()">وضع السينما ✦</button></nav>
  <header class="hero" id="home"><span class="hero-orb">✧</span><span class="hero-orb">✦</span><span class="hero-orb">✧</span>
   <div class="hero-inner"><div class="date-chip">✦ 01 · 01 · 2027 · عام جديد ✦</div>
    <h1>بداية عام جديد…<br><span>وأنتِ أجمل بداياتي</span></h1>
-   <p>يا سمائي، ما أبي السنة الجديدة تكون مجرد رقم يتغيّر. أبيها أيام حلوة عليكِ، وذكريات نضحك عليها، وأكون فيها أقرب لكِ وأفهمك أكثر.</p>
+   <p>يا سما، ما أبي السنة الجديدة تكون مجرد رقم يتغيّر. أبيها أيام حلوة عليكِ، وذكريات نضحك عليها، وأكون فيها أقرب لكِ وأفهمك أكثر.</p>
    <button class="gold-btn" onclick="document.getElementById('countdown').scrollIntoView({behavior:'smooth'})">ابدئي رحلتكِ معي ♡</button>
   </div>
  </header>
@@ -106,12 +124,12 @@ footer{text-align:center;padding:32px 15px 48px;border-top:1px solid #d9b56f25;c
  </section>
  <section><div class="section-head"><div class="kicker">WORDS I SAVED FOR YOU</div><h2>ست رسائل… وكلها لكِ</h2><p>رتّبت لكِ كلماتي على شكل بطاقات وردية وذهبية. العبارات ظاهرة من البداية؛ اضغطي على أي بطاقة لتكبر وتضيء، وتظهر معها لمسة صغيرة مخبّأة.</p></div>
   <div class="quotes">
-   <article class="quote" tabindex="0" role="button" onclick="selectQuote(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuote(this)}"><small class="quote-no">01 · بداية الحكاية</small><div>«يا نهاية عامي ويا بداية عامي الذي أتى، يا نعمة تسلّلت إلى أيامي فحوّلتها إلى مواسم أفراح لا تنتهي. كل عام وأنت حبيبي الذي يبدأ به العمر ويكتمل به… كل عام وأنت قدري السعيد.»</div><small class="quote-extra">وأجمل ما في العام الجديد أنكِ فيه يا سمائي ♡</small></article>
+   <article class="quote" tabindex="0" role="button" onclick="selectQuote(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuote(this)}"><small class="quote-no">01 · بداية الحكاية</small><div>«يا نهاية عامي ويا بداية عامي الذي أتى، يا نعمة تسلّلت إلى أيامي فحوّلتها إلى مواسم أفراح لا تنتهي. كل عام وأنت حبيبي الذي يبدأ به العمر ويكتمل به… كل عام وأنت قدري السعيد.»</div><small class="quote-extra">وأجمل ما في العام الجديد أنكِ فيه يا سما ♡</small></article>
    <article class="quote" tabindex="0" role="button" onclick="selectQuote(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuote(this)}"><small class="quote-no">02 · ختام السنة</small><div>«وجودك في حياتي أجمل شيء، مدري أحب حظي اللي جمعني فيك، ولا أحب دنيتي عشانك فيها… عساك حولي طول العمر.»</div><small class="quote-extra">يا رب تبقين قريبة من قلبي وأيامي.</small></article>
    <article class="quote" tabindex="0" role="button" onclick="selectQuote(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuote(this)}"><small class="quote-no">03 · مسك الختام</small><div>«يا غرام العام يا مسك الختام، أنت أجمل شيء بالعام الجديد.»</div><small class="quote-extra">أنتِ أجمل بداية وأحلى ختام.</small></article>
    <article class="quote" tabindex="0" role="button" onclick="selectQuote(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuote(this)}"><small class="quote-no">04 · حظي الحلو</small><div>«يا حلو عام بدأ وأنت عنوانه، ويا زين حظي لا غديت أنت أعوامه.»</div><small class="quote-extra">وجودك يخلّي للأيام طعمًا ثانيًا.</small></article>
    <article class="quote" tabindex="0" role="button" onclick="selectQuote(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuote(this)}"><small class="quote-no">05 · أول خاطر</small><div>«سنة جديدة وأنت أول من طرا في بال قلب ما عشق غيرك أحد.»</div><small class="quote-extra">أول أمنية في بالي مع أول لحظة من السنة.</small></article>
-   <article class="quote" tabindex="0" role="button" onclick="selectQuote(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuote(this)}"><small class="quote-no">06 · إلى الأبد</small><div>«سينتهي عام أحببتك فيه كثيرًا، ويبدأ عام أعشقك به للأبد.»</div><small class="quote-extra">كل عام وأنتِ حبيبتي يا سمائي. — وضاح ♥</small></article>
+   <article class="quote" tabindex="0" role="button" onclick="selectQuote(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuote(this)}"><small class="quote-no">06 · إلى الأبد</small><div>«سينتهي عام أحببتك فيه كثيرًا، ويبدأ عام أعشقك به للأبد.»</div><small class="quote-extra">كل عام وأنتِ حبيبتي يا سما. — وضاح ♥</small></article>
   </div>
  </section>
  <section><div class="section-head"><div class="kicker">OUR MOMENTS</div><h2>صور تنتظر حكاياتها</h2><p>جهزت لكِ إطارات تفاعلية. سنستبدلها بصوركما الأصلية عندما ترسلها، مع الحفاظ على الصور كما هي.</p></div>
@@ -124,21 +142,43 @@ footer{text-align:center;padding:32px 15px 48px;border-top:1px solid #d9b56f25;c
    <div class="photo-card" onclick="toast('وإلى ما لا نهاية…')"><div class="photo-frame">✦</div><b>إلى ما لا نهاية</b><small>صورة أصلية قريبًا</small></div>
   </div>
  </section>
- <section><div class="section-head"><div class="kicker">THE ROSE GARDEN</div><h2>حديقة ورد لسمائي</h2><p>كل وردة تحمل واحدة من عباراتكِ الست، ومعها لمسة صغيرة من وضاح. هذه الحديقة خُلقت لبداية عامنا.</p></div>
+ <section><div class="section-head"><div class="kicker">THE ROSE GARDEN</div><h2>حديقة ورد لسما</h2><p>كل وردة تحمل واحدة من عباراتكِ الست، ومعها لمسة صغيرة من وضاح. هذه الحديقة خُلقت لبداية عامنا.</p></div>
   <div class="flower-grid" id="flowerGrid"></div>
-  <div class="controls"><button class="control" onclick="petalRain(24)">مطر بتلات الورد 🌸</button><button class="control" onclick="bloomBurst(event)">باقة مفاجأة 💐</button><button class="control" onclick="toast('أنتِ أجمل زهرة في هذه الحديقة يا سمائي 🌹')">رسالة من الحديقة ♡</button></div>
+  <div class="controls"><button class="control" onclick="petalRain(24)">مطر بتلات الورد 🌸</button><button class="control" onclick="bloomBurst(event)">باقة مفاجأة 💐</button><button class="control" onclick="toast('أنتِ أجمل زهرة في هذه الحديقة يا سما 🌹')">رسالة من الحديقة ♡</button></div>
  </section>
  <section><div class="section-head"><div class="kicker">A LITTLE FILM</div><h2>مشهد من حكايتنا</h2><p>مكان مخصص لفيديوكما؛ سنضيف الفيديو الذي سترسله لاحقًا بإطار سينمائي أنيق.</p></div>
   <div class="video-frame"><div class="video-placeholder"><div><b>مساحة فيلم الذكريات</b><br><span>هنا سيظهر الفيديو الخاص بكما — مع زر تشغيل وإيقاف وشاشة سينمائية.</span></div></div></div>
  </section>
  <section><div class="section-head"><div class="kicker">SECRET GARDEN GAME</div><h2>مهمة النجوم الخمس</h2><p>هناك خمس زهرات سرية بين هذه المربعات. اعثري عليها كلها لتفتحي الرسالة الأخيرة. كل محاولة تكشف لكِ إشارة.</p></div>
-  <div class="panel game"><div class="progress">الرموز التي اكتشفتِها: <b id="gameScore">0</b> / 5</div><div class="game-board" id="gameBoard"></div><div class="progress" id="gameHint">اختاري مربعًا… بعض الأسرار تحب من يبحث عنها بهدوء ♡</div><div id="gameReward" class="reward hidden"><div class="serif gold" style="font-size:29px">وجدتِ كل الورد يا سمائي</div>إذا وصلتي لهنا، فهذا يعني إنك دورتِ على الورد كله. حبيت أخبّي لك هالكلام عشان أقول لك: وجودك يعني لي كثير، وأتمنى أكون دايم سبب فرحة وراحة لك. سنة حلوة عليكِ يا سمائي. — وضاح ♥</div></div>
+  <div class="panel game"><div class="progress">الرموز التي اكتشفتِها: <b id="gameScore">0</b> / 5</div><div class="game-board" id="gameBoard"></div><div class="progress" id="gameHint">اختاري مربعًا… بعض الأسرار تحب من يبحث عنها بهدوء ♡</div><div id="gameReward" class="reward hidden"><div class="serif gold" style="font-size:29px">وجدتِ كل الورد يا سما</div>إذا وصلتي لهنا، فهذا يعني إنك دورتِ على الورد كله. حبيت أخبّي لك هالكلام عشان أقول لك: وجودك يعني لي كثير، وأتمنى أكون دايم سبب فرحة وراحة لك. سنة حلوة عليكِ يا سما. — وضاح ♥</div></div>
  </section>
- <section><div class="section-head"><div class="kicker">ONE LAST THING</div><h2>قبل أن تبدأ السنة…</h2></div><div class="letter-final"><div class="brandmark">إلى سمائي</div><p>ما أعرف إيش مخبّي لنا هالعام، بس أعرف إني أتمنى لكِ فيه راحة وفرح وأيام تليق فيكِ. وإذا قصّرت أو زعلتك يوم، أتمنى أكون قدّ المسؤولية وأصلّح من نفسي، مو بس أقول كلام. كل عام وأنتِ بخير يا سمائي، وإن شاء الله تكون هالسنة بداية لأشياء أجمل لنا.</p><div class="brandmark">من وضاح، بكل محبة ♡</div></div></section>
- <footer><b>W ♥ S</b>صُنعت هذه الصفحة بحب · 01.01.2027</footer>
+ <section id="final-surprise"><div class="section-head"><div class="kicker">JUST FOR YOU · THE LAST SCENE</div><h2>باقي لكِ شيء خبّيته للنهاية</h2><p>لا تطلعين قبل ما تفتحينه… هذي مو رسالة عادية، هذي آخر مفاجأة مني لكِ.</p></div>
+  <div class="final-gift">
+   <div class="gift-glow"></div>
+   <div class="gift-seal" id="giftSeal">♡</div>
+   <div class="gift-title">هدية صغيرة من وضاح</div>
+   <p class="gift-intro">اضغطي على الهدية… وخلي آخر مشهد يكون لكِ وحدك.</p>
+   <button class="gold-btn gift-open" id="openGift" onclick="openFinalGift()">افتحي هديتك يا سما ✦</button>
+   <div id="giftLetter" class="gift-letter hidden">
+    <div class="gift-kicker">A NOTE FROM MY HEART</div>
+    <h3>يا سما، اسمعيني شوي…</h3>
+    <p>أنا ما أبغى أقول لك كلام كبير وبس. أبغى أكون الشخص اللي تلاقينه وقت فرحتك، ووقت تعبك، واللي يسمعك حتى لو ما عرفتي تشرحين اللي في خاطرك. يمكن ما أكون كامل، ويمكن أغلط، بس يهمني ما أستهين بزعلِك ولا أعتبر وجودك شيء عادي.</p>
+    <p>أحب تفاصيلك، سوالفك، ضحكتك، وحتى الأشياء الصغيرة اللي يمكن أنتِ ما تنتبهين لها. ومع بداية هالسنة، أتمنى نعيش أيامًا أكثر حلوة، ونصنع ذكريات نرجع لها ونبتسم. كل عام وأنتِ بخير يا سما… وأتمنى أكون لكِ فرحة مثل ما أنتِ فرحة في حياتي.</p>
+    <div class="gift-sign">من وضاح… لكِ أنتِ وبس ♥</div>
+    <div class="promise-actions">
+     <button class="control" onclick="revealPromise('promise1')">وعد مني</button>
+     <button class="control" onclick="revealPromise('promise2')">أمنية لكِ</button>
+     <button class="control" onclick="revealPromise('promise3')">آخر كلمة</button>
+    </div>
+    <div id="promiseReveal" class="promise-reveal" aria-live="polite">اختاري واحدة… كل زر يخبي لكِ كلمة من قلبي.</div>
+    <button class="ghost-btn" onclick="petalRain(45);toast('كل عام وأنتِ بخير يا سما… أحبكِ ♥')">خلّي الورد يملأ الشاشة 🌹</button>
+   </div>
+  </div>
+ </section>
+ <footer><b>W ♥ S</b>فكرة وتصميم وضاح · 01.01.2027</footer>
 </main>
 <div class="float-tools hidden" id="floatTools"><button title="ورود متساقطة" onclick="petalRain(18)">🌹</button><button title="قلب" onclick="heartBurst(event)">♡</button><button title="حديقة الورد" onclick="document.getElementById('flowerGrid').scrollIntoView({behavior:'smooth'})">✿</button></div>
-<div id="cinemaMode"><button class="ghost-btn" onclick="toggleCinema()">إغلاق ✕</button><div class="cinema-copy">كل عام وأنتِ أجمل بداياتي يا سمائي</div></div>
+<div id="cinemaMode"><button class="ghost-btn" onclick="toggleCinema()">إغلاق ✕</button><div class="cinema-copy">كل عام وأنتِ أجمل بداياتي يا سما</div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script>
 const PASSWORD="1/1";
@@ -150,12 +190,12 @@ const newYear=new Date(2027,0,1,0,0,0);
 const $=id=>document.getElementById(id);
 function revealEnvelope(){const env=$("envelope");env.classList.add("opened");$("openEnvelope").textContent="الرسالة تنتظركِ…";setTimeout(()=>{$("envelopeScreen").classList.add("hidden");$("passwordScreen").classList.remove("hidden");$("password").focus()},1050);petalRain(16)}
 $("openEnvelope").addEventListener("click",revealEnvelope);$("envelope").addEventListener("click",revealEnvelope);$("envelope").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();revealEnvelope()}});
-function unlock(){if($("password").value.trim()===PASSWORD){$("passwordScreen").classList.add("hidden");$("world").classList.remove("hidden");$("floatTools").classList.remove("hidden");petalRain(35);updateCounters();setInterval(updateCounters,1000);initFlowers();initGame()}else{$("error").textContent="كلمة المرور غير صحيحة… حاولي مرة أخرى يا سمائي 💗";$("password").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:330});$("password").focus()}}
+function unlock(){if($("password").value.trim()===PASSWORD){$("passwordScreen").classList.add("hidden");$("world").classList.remove("hidden");$("floatTools").classList.remove("hidden");petalRain(35);updateCounters();setInterval(updateCounters,1000);initFlowers();initGame()}else{$("error").textContent="مو هذا الرمز يا سما… جرّبي مرة ثانية، الرسالة تنتظركِ 💗";$("password").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:330});$("password").focus()}}
 $("unlock").addEventListener("click",unlock);$("password").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
 function daysSince(date){return Math.max(0,Math.floor((Date.now()-date.getTime())/86400000))}
 function splitElapsed(start){let ms=Math.max(0,Date.now()-start.getTime());return {days:Math.floor(ms/86400000),hours:Math.floor(ms%86400000/3600000),mins:Math.floor(ms%3600000/60000),secs:Math.floor(ms%60000/1000)}}
 function updateCounters(){let diff=Math.max(0,newYear.getTime()-Date.now());let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$("cdDays").textContent=String(d).padStart(2,"0");$("cdHours").textContent=String(h).padStart(2,"0");$("cdMins").textContent=String(m).padStart(2,"0");$("cdSecs").textContent=String(s).padStart(2,"0");$("countCaption").textContent=diff===0?"بدأ عام 2027… وكل عام وأنتِ أجمل بداياتي.":"إلى بداية 1 يناير 2027… وأجمل ما في البداية أنكِ فيها."; const rel=splitElapsed(relationshipStart);$("relDays").textContent=rel.days.toLocaleString("ar");$("relHours").textContent=String(rel.hours).padStart(2,"0");$("relMins").textContent=String(rel.mins).padStart(2,"0");$("relSecs").textContent=String(rel.secs).padStart(2,"0");$("relationshipDays").textContent=rel.days.toLocaleString("ar");$("confessionDays").textContent=daysSince(confessionStart).toLocaleString("ar")}
-const flowerData=[["🌹","وردة العام","يا نهاية عامي ويا بداية عامي الذي أتى… كل عام وأنتِ قدري السعيد.","01"],["🌷","وردة الحظ","وجودكِ في حياتي أجمل شيء… عساكِ حولي طول العمر.","02"],["🌸","مسك الختام","يا غرام العام يا مسك الختام، أنتِ أجمل شيء بالعام الجديد.","03"],["🌼","زهرة العنوان","يا حلو عام بدأ وأنتِ عنوانه، ويا زين حظي لا غديتِ أنتِ أعوامه.","04"],["🪻","أول خاطر","سنة جديدة وأنتِ أول من طرا في بال قلب ما عشق غيركِ أحد.","05"],["🌺","وردة الأبد","سينتهي عام أحببتكِ فيه كثيرًا، ويبدأ عام أعشقكِ به للأبد.","06"],["💐","باقة سمائي","كل عام وأنتِ حبيبتي التي يبدأ بها العمر ويكتمل بها.","♡"],["🪷","أمنية السنة","أتمنى أن تحمل لكِ السنة الجديدة فرحًا يشبه قلبكِ، وأيامًا تليق بكِ.","✦"]];
+const flowerData=[["🌹","وردة العام","يا نهاية عامي ويا بداية عامي الذي أتى… كل عام وأنتِ قدري السعيد.","01"],["🌷","وردة الحظ","وجودكِ في حياتي أجمل شيء… عساكِ حولي طول العمر.","02"],["🌸","مسك الختام","يا غرام العام يا مسك الختام، أنتِ أجمل شيء بالعام الجديد.","03"],["🌼","زهرة العنوان","يا حلو عام بدأ وأنتِ عنوانه، ويا زين حظي لا غديتِ أنتِ أعوامه.","04"],["🪻","أول خاطر","سنة جديدة وأنتِ أول من طرا في بال قلب ما عشق غيركِ أحد.","05"],["🌺","وردة الأبد","سينتهي عام أحببتكِ فيه كثيرًا، ويبدأ عام أعشقكِ به للأبد.","06"],["💐","باقة سما","كل عام وأنتِ حبيبتي التي يبدأ بها العمر ويكتمل بها.","♡"],["🪷","أمنية السنة","أتمنى أن تحمل لكِ السنة الجديدة فرحًا يشبه قلبكِ، وأيامًا تليق بكِ.","✦"]];
 function initFlowers(){const grid=$("flowerGrid");if(grid.dataset.ready)return;grid.dataset.ready="1";flowerData.forEach(([emoji,title,msg,num])=>{const b=document.createElement("button");b.className="flower-card";b.innerHTML="<span>"+emoji+"</span><small>رسالة "+num+"</small><b>"+title+"</b><small>المسي الوردة لفتح كلماتها</small>";b.addEventListener("click",()=>{b.classList.add("opened");b.querySelector("small:last-child").textContent=msg;b.querySelector("span").textContent="✨";bloomAt(b);petalRain(4)});grid.appendChild(b)})}
 const secretSlots=[2,6,9,16,22];let found=new Set();
 function initGame(){const board=$("gameBoard");if(board.dataset.ready)return;board.dataset.ready="1";for(let i=0;i<25;i++){const b=document.createElement("button");b.className="tile";b.textContent="✧";b.setAttribute("aria-label","مربع "+(i+1));b.addEventListener("click",()=>pickTile(i,b));board.appendChild(b)}}
@@ -164,9 +204,13 @@ function selectQuote(card){document.querySelectorAll(".quote.selected").forEach(
 function toast(message){const el=$("toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add("hidden"),3300)}
 function petalRain(n=20){const symbols=["🌹","🌸","🌷","✿","❀","💗"];for(let i=0;i<n;i++){const p=document.createElement("span");p.className="petal";p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+"vw";p.style.fontSize=(14+Math.random()*22)+"px";p.style.animationDuration=(5+Math.random()*5)+"s";p.style.setProperty("--drift",(Math.random()*180-90)+"px");p.style.setProperty("--spin",(Math.random()*600-300)+"deg");document.body.appendChild(p);setTimeout(()=>p.remove(),11000)}}
 function bloomAt(el){const r=el.getBoundingClientRect();const b=document.createElement("span");b.className="bloom";b.textContent="🌸";b.style.left=(r.left+r.width/2)+"px";b.style.top=(r.top+r.height/2)+"px";document.body.appendChild(b);setTimeout(()=>b.remove(),1300)}
-function bloomBurst(e){petalRain(32);if(e&&e.currentTarget)bloomAt(e.currentTarget);toast("باقة ورد كاملة لسمائي 💐")}
+function bloomBurst(e){petalRain(32);if(e&&e.currentTarget)bloomAt(e.currentTarget);toast("باقة ورد كاملة لسما 💐")}
 function heartBurst(e){for(let i=0;i<9;i++){const h=document.createElement("span");h.className="bloom";h.textContent=i%2?"♡":"💗";h.style.left=((e.clientX||window.innerWidth/2)+(Math.random()-.5)*100)+"px";h.style.top=((e.clientY||window.innerHeight-30)+(Math.random()-.5)*70)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),1300)}}
 function toggleCinema(){$("cinemaMode").classList.toggle("show");if($("cinemaMode").classList.contains("show"))petalRain(14)}
+
+function openFinalGift(){const letter=$("giftLetter");if(!letter.classList.contains("hidden"))return;letter.classList.remove("hidden");$("giftSeal").textContent="✦";$("openGift").textContent="انفتحت لكِ من القلب ♡";$("openGift").disabled=true;$("openGift").style.opacity=".65";petalRain(32);setTimeout(()=>letter.scrollIntoView({behavior:"smooth",block:"center"}),180)}
+function revealPromise(which){const messages={promise1:"أوعدك إني أحاول أفهمك قبل ما أرد، وأسمعك حتى في الأيام اللي يكون الكلام فيها صعب.",promise2:"أتمنى لك سنة فيها راحة بال، وضحكة من قلبك، وأشياء كثيرة تجي على قد أمنياتك.",promise3:"يا سما… وجودك مو شيء عابر عندي. أحبك، وأتمنى كل سنة نكون أقرب وأحلى."};$("promiseReveal").textContent=messages[which];petalRain(9)}
+
 document.addEventListener("click",e=>{if(e.target.closest("button,.photo-card,.quote")){const h=document.createElement("span");h.className="bloom";h.textContent=["♡","✦","🌸"][Math.floor(Math.random()*3)];h.style.left=e.clientX+"px";h.style.top=e.clientY+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),1300)}});
 </script>
 </body></html>

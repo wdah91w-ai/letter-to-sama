@@ -82,6 +82,47 @@ footer{text-align:center;padding:32px 15px 48px;border-top:1px solid #d9b56f25;c
 #passwordScreen .intro-copy{max-width:340px}
 @media(max-width:600px){.final-gift{padding:30px 16px}.gift-letter{padding:20px 15px}.gift-letter p{font-size:19px}.gift-letter h3{font-size:27px}}
 
+
+:root{--wine:#351022;--wine2:#61213f;--wine3:#873652;--pink:#efb7cc;--blush:#ffe2ec;--gold:#d9b56f;--gold2:#f7e4b8;--cream:#fff8fb}
+.backdrop{background:radial-gradient(ellipse at 12% 15%,#b65b80 0,transparent 34%),radial-gradient(ellipse at 88% 72%,#8e3d60 0,transparent 39%),linear-gradient(145deg,#1b0915,#42162e 55%,#1b0915)}
+.panel{background:linear-gradient(135deg,#8d3c5eaa,#321225ee);border-color:#f0b7cc77}
+.quote,.flower-card{border-color:#efb7cc88}
+.chapter-experience,.love-quest,.upload-panel,.voice-panel{max-width:850px;margin:auto;border:1px solid #efb7cc77;border-radius:25px;background:linear-gradient(145deg,#8e3d60a6,#301123ed);box-shadow:0 22px 65px #0005;padding:22px}
+.chapter-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.chapter-tab{border:1px solid #efb7cc66;border-radius:15px;background:#fff1;color:#f9e4ec;padding:13px 8px;font-weight:800;transition:.25s}
+.chapter-tab small{display:block;font-size:10px;font-weight:500;color:#e7bdcd;margin-top:3px}
+.chapter-tab.active,.chapter-tab:hover{background:linear-gradient(125deg,#f4c7d8,#d68ca9);color:#3c1529;transform:translateY(-3px);box-shadow:0 9px 24px #e5a9c333}
+.chapter-tab.active small,.chapter-tab:hover small{color:#65314a}
+.chapter-card{min-height:250px;border:1px solid #f1d9a1aa;border-radius:20px;padding:23px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#f3bfd433,transparent 55%),#fff1;animation:fade .45s ease}
+.chapter-number{font-size:10px;letter-spacing:3px;color:var(--gold2)}
+.chapter-icon{font-size:44px;margin:12px}
+.chapter-card h3{font:700 30px Amiri;color:#f9dce7;margin:4px}
+.chapter-card p{font:20px/2 Amiri;color:#f6e6eb;max-width:600px;margin:10px auto}
+.chapter-foot{font-size:11px;color:#f0c9d8}
+.chapter-progress,.quest-track{height:4px;border-radius:9px;background:#ffffff22;margin-top:16px;overflow:hidden}
+.chapter-progress span,.quest-track span{display:block;width:33.333%;height:100%;background:linear-gradient(90deg,#f4dca3,#efb7cc);transition:width .4s}
+.upload-panel{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.upload-copy{display:flex;flex-direction:column;gap:5px;flex:1;min-width:220px}.upload-copy b,.voice-panel b{font:700 22px Amiri;color:#f7dce6}
+.upload-copy small,.voice-panel small{font-size:11px;color:#e6c5d2;line-height:1.8}
+.upload-button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #f4dca3;border-radius:999px;padding:11px 18px;background:linear-gradient(120deg,#f4dca3,#e7a9bd);color:#351326;font-size:12px;font-weight:800;cursor:pointer}
+.upload-preview{width:100%;grid-template-columns:repeat(3,1fr);margin-top:8px}
+.upload-preview:empty{display:none}
+.upload-preview .photo-frame{height:150px}
+.voice-panel{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.voice-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#efb7cc22;border:1px solid #efb7cc88;color:#f8dca6;font-size:25px}
+.voice-panel>div:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}
+.voice-player{width:100%;margin-top:8px}
+.quest-top{display:flex;justify-content:space-between;color:#f5dce6;font-size:12px}
+.quest-stage{text-align:center;padding:22px 0 10px;animation:fade .45s ease}
+.quest-symbol{font-size:48px;filter:drop-shadow(0 6px 15px #0004)}
+.quest-stage h3{font:700 29px Amiri;color:#f7dce6;margin:8px}
+.quest-stage p{font-size:13px;color:#e9cbd7;line-height:2}
+.quest-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.quest-options button{border:1px solid #efb7cc88;border-radius:15px;background:#fff1;color:#fff0f5;padding:15px 10px;line-height:1.8;transition:.25s}
+.quest-options button:hover{background:linear-gradient(125deg,#f4c7d8,#d68ca9);color:#351326;transform:translateY(-3px)}
+.quest-reward{border:1px solid #f1d9a1;border-radius:16px;padding:18px;margin:15px 0;color:#ffe6b7;font:21px/2 Amiri;text-align:center;background:#ffffff0c}
+@media(max-width:650px){.quest-options{grid-template-columns:1fr}.upload-preview{grid-template-columns:repeat(2,1fr)}.chapter-experience,.love-quest,.upload-panel,.voice-panel{padding:17px}.chapter-card p{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -117,10 +158,22 @@ footer{text-align:center;padding:32px 15px 48px;border-top:1px solid #d9b56f25;c
   <div class="caption" id="countCaption">إلى بداية 1 يناير 2027… وأجمل ما في البداية أنكِ فيها.</div>
  </section>
  <section><div class="section-head"><div class="kicker">OUR TIME</div><h2>كم مضى من حكايتنا؟</h2><p>كل يوم منذ البداية له مكانه، وكل لحظة تحمل ذكرى تستحق أن تبقى.</p></div>
-  <div class="panel"><div class="stat" style="text-align:center"><span>منذ بداية حكايتنا · 18 أغسطس 2026</span><div class="counter-grid relationship-clock"><div class="counter"><b id="relDays">00</b><small>يوم</small></div><div class="counter"><b id="relHours">00</b><small>ساعة</small></div><div class="counter"><b id="relMins">00</b><small>دقيقة</small></div><div class="counter"><b id="relSecs">00</b><small>ثانية</small></div></div><p>عداد حيّ يحسب وقتنا منذ بداية يوم 18 أغسطس، ويتحرك أمام عينيكِ كل ثانية.</p></div><div class="two-col" style="margin-top:14px"><div class="stat"><strong id="relationshipDays">—</strong><span>إجمالي الأيام منذ البداية</span></div><div class="stat"><strong id="confessionDays">—</strong><span>إجمالي الأيام منذ الاعتراف · 24 أغسطس</span></div></div></div>
+  <div class="panel"><div class="stat" style="text-align:center"><span>منذ بداية حكايتنا · 18 أغسطس 2026</span><div class="counter-grid relationship-clock"><div class="counter"><b id="relDays">00</b><small>يوم</small></div><div class="counter"><b id="relHours">00</b><small>ساعة</small></div><div class="counter"><b id="relMins">00</b><small>دقيقة</small></div><div class="counter"><b id="relSecs">00</b><small>ثانية</small></div></div><p>عداد حيّ يحسب وقتنا منذ بداية يوم 18 أغسطس، ويتحرك أمام عينيكِ كل ثانية.</p></div></div>
  </section>
  <section><div class="section-head"><div class="kicker">OUR CHAPTERS</div><h2>محطات من حكايتنا</h2><p>بعض البدايات لا تحتاج ضجيجًا… يكفي أنها غيّرت كل شيء.</p></div>
-  <div class="timeline"><article class="moment"><h3>18 أغسطس · البداية</h3><p>من هذا اليوم بدأت حكايتنا، وما كنت أعرف وقتها إنك بتصيرين بهالقرب من قلبي.</p></article><article class="moment"><h3>24 أغسطس · الاعتراف</h3><p>وفي هذا اليوم قلت لكِ اللي كان بقلبي، وصار لاعترافي تاريخ ما أنساه.</p></article><article class="moment"><h3>01 يناير 2027 · صفحة جديدة</h3><p>عام جديد، وأمنية واحدة تتكرر: أن تكون أيامكِ ألطف، وأن يبقى بيننا الود.</p></article></div>
+  <div class="chapter-experience">
+   <div class="chapter-tabs" role="tablist" aria-label="محطات حكايتنا">
+    <button class="chapter-tab active" role="tab" aria-selected="true" onclick="showChapter(0,this)">18 أغسطس <small>البداية</small></button>
+    <button class="chapter-tab" role="tab" aria-selected="false" onclick="showChapter(1,this)">24 أغسطس <small>الاعتراف</small></button>
+    <button class="chapter-tab" role="tab" aria-selected="false" onclick="showChapter(2,this)">عام جديد <small>أمنيتنا</small></button>
+   </div>
+   <article class="chapter-card" id="chapterCard" aria-live="polite">
+    <div class="chapter-number" id="chapterNumber">01 / 03</div><div class="chapter-icon" id="chapterIcon">🌷</div>
+    <h3 id="chapterTitle">هنا بدأت الحكاية</h3><p id="chapterText">18 أغسطس… يوم عادي في التقويم، لكنه صار عندي تاريخ له معنى ثاني. من هنا بدأت حكايتنا، وصرت أنتبه لتفاصيل ما كنت أعطيها نفس الاهتمام.</p>
+    <div class="chapter-foot" id="chapterFoot">اضغطي على المحطات فوق لتتنقلي بين ذكرياتنا ♡</div>
+   </article>
+   <div class="chapter-progress"><span id="chapterProgress"></span></div>
+  </div>
  </section>
  <section><div class="section-head"><div class="kicker">WORDS I SAVED FOR YOU</div><h2>ست رسائل… وكلها لكِ</h2><p>رتّبت لكِ كلماتي على شكل بطاقات وردية وذهبية. العبارات ظاهرة من البداية؛ اضغطي على أي بطاقة لتكبر وتضيء، وتظهر معها لمسة صغيرة مخبّأة.</p></div>
   <div class="quotes">
@@ -141,16 +194,38 @@ footer{text-align:center;padding:32px 15px 48px;border-top:1px solid #d9b56f25;c
    <div class="photo-card" onclick="toast('سنضع هنا صورة وحكاية صغيرة 💗')"><div class="photo-frame">♡</div><b>حكاية أخرى</b><small>صورة أصلية قريبًا</small></div>
    <div class="photo-card" onclick="toast('وإلى ما لا نهاية…')"><div class="photo-frame">✦</div><b>إلى ما لا نهاية</b><small>صورة أصلية قريبًا</small></div>
   </div>
+  <div class="upload-panel">
+   <div class="upload-copy"><b>أضيفي صور ذكرياتنا</b><small>اختاري صورًا من جهازك لتظهر داخل الإطارات مباشرة. هذه معاينة على جهازك؛ أرسلي الصور هنا أيضًا حتى أدمجها في نسخة الموقع الدائمة.</small></div>
+   <label class="upload-button" for="memoryUpload">＋ اختاري الصور</label>
+   <input id="memoryUpload" type="file" accept="image/*" multiple hidden>
+   <div id="uploadPreview" class="gallery upload-preview"></div>
+  </div>
  </section>
  <section><div class="section-head"><div class="kicker">THE ROSE GARDEN</div><h2>حديقة ورد لسما</h2><p>كل وردة تحمل واحدة من عباراتكِ الست، ومعها لمسة صغيرة من وضاح. هذه الحديقة خُلقت لبداية عامنا.</p></div>
   <div class="flower-grid" id="flowerGrid"></div>
   <div class="controls"><button class="control" onclick="petalRain(24)">مطر بتلات الورد 🌸</button><button class="control" onclick="bloomBurst(event)">باقة مفاجأة 💐</button><button class="control" onclick="toast('أنتِ أجمل زهرة في هذه الحديقة يا سما 🌹')">رسالة من الحديقة ♡</button></div>
  </section>
+ <section><div class="section-head"><div class="kicker">A VOICE JUST FOR SAMA</div><h2>صوتك يوصل لقلبها</h2><p>سجّل الرسالة بصوتك ثم اختر الملف هنا لتجربته داخل الصفحة. لإضافته بشكل دائم، أرسل التسجيل لي لأربطه بالموقع.</p></div>
+  <div class="voice-panel"><div class="voice-icon">♫</div><div><b>رسالة صوتية من وضاح</b><small>اختر تسجيلًا من جهازك للاستماع إليه هنا.</small></div><label class="upload-button" for="voiceUpload">إضافة التسجيل</label><input id="voiceUpload" type="file" accept="audio/*" hidden><audio id="voicePreview" controls class="voice-player hidden"></audio></div>
+ </section>
  <section><div class="section-head"><div class="kicker">A LITTLE FILM</div><h2>مشهد من حكايتنا</h2><p>مكان مخصص لفيديوكما؛ سنضيف الفيديو الذي سترسله لاحقًا بإطار سينمائي أنيق.</p></div>
   <div class="video-frame"><div class="video-placeholder"><div><b>مساحة فيلم الذكريات</b><br><span>هنا سيظهر الفيديو الخاص بكما — مع زر تشغيل وإيقاف وشاشة سينمائية.</span></div></div></div>
  </section>
- <section><div class="section-head"><div class="kicker">SECRET GARDEN GAME</div><h2>مهمة النجوم الخمس</h2><p>هناك خمس زهرات سرية بين هذه المربعات. اعثري عليها كلها لتفتحي الرسالة الأخيرة. كل محاولة تكشف لكِ إشارة.</p></div>
-  <div class="panel game"><div class="progress">الرموز التي اكتشفتِها: <b id="gameScore">0</b> / 5</div><div class="game-board" id="gameBoard"></div><div class="progress" id="gameHint">اختاري مربعًا… بعض الأسرار تحب من يبحث عنها بهدوء ♡</div><div id="gameReward" class="reward hidden"><div class="serif gold" style="font-size:29px">وجدتِ كل الورد يا سما</div>إذا وصلتي لهنا، فهذا يعني إنك دورتِ على الورد كله. حبيت أخبّي لك هالكلام عشان أقول لك: وجودك يعني لي كثير، وأتمنى أكون دايم سبب فرحة وراحة لك. سنة حلوة عليكِ يا سما. — وضاح ♥</div></div>
+ <section><div class="section-head"><div class="kicker">A LITTLE LOVE QUEST</div><h2>اختاري طريقكِ إلى قلبي</h2><p>ثلاث محطات صغيرة، وفي كل محطة سؤال أو اختيار يفتح لكِ كلمة مختلفة. ما فيه إجابة غلط… كل الطرق توصلك لنفس الشيء.</p></div>
+  <div class="love-quest panel">
+   <div class="quest-top"><span id="questStep">المحطة 1 من 3</span><span>♡ رحلة سما</span></div>
+   <div class="quest-track"><span id="questTrack"></span></div>
+   <div class="quest-stage" id="questStage">
+    <div class="quest-symbol">💌</div><h3>لو رجعنا لأول يوم…</h3><p>إيش أكثر شيء تحبين نحتفظ فيه من بدايتنا؟</p>
+    <div class="quest-options">
+     <button onclick="chooseQuest(0,'أول سوالفنا… لأنها كانت بداية شيء ما كنت أعرف إنه بيصير غالي لهالدرجة.')">أول سوالفنا</button>
+     <button onclick="chooseQuest(0,'أول ضحكة… للحين أتمنى أكون سببها كل يوم.')">أول ضحكة</button>
+     <button onclick="chooseQuest(0,'أول لحظة حسّيتِ فيها إننا صرنا أقرب.')">أول إحساس بالقرب</button>
+    </div>
+   </div>
+   <div class="quest-reward hidden" id="questReward" aria-live="polite"></div>
+   <button class="gold-btn hidden" id="questNext" onclick="nextQuest()">كمّلي الرحلة ♡</button>
+  </div>
  </section>
  <section id="final-surprise"><div class="section-head"><div class="kicker">JUST FOR YOU · THE LAST SCENE</div><h2>باقي لكِ شيء خبّيته للنهاية</h2><p>لا تطلعين قبل ما تفتحينه… هذي مو رسالة عادية، هذي آخر مفاجأة مني لكِ.</p></div>
   <div class="final-gift">
@@ -190,11 +265,11 @@ const newYear=new Date(2027,0,1,0,0,0);
 const $=id=>document.getElementById(id);
 function revealEnvelope(){const env=$("envelope");env.classList.add("opened");$("openEnvelope").textContent="الرسالة تنتظركِ…";setTimeout(()=>{$("envelopeScreen").classList.add("hidden");$("passwordScreen").classList.remove("hidden");$("password").focus()},1050);petalRain(16)}
 $("openEnvelope").addEventListener("click",revealEnvelope);$("envelope").addEventListener("click",revealEnvelope);$("envelope").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();revealEnvelope()}});
-function unlock(){if($("password").value.trim()===PASSWORD){$("passwordScreen").classList.add("hidden");$("world").classList.remove("hidden");$("floatTools").classList.remove("hidden");petalRain(35);updateCounters();setInterval(updateCounters,1000);initFlowers();initGame()}else{$("error").textContent="مو هذا الرمز يا سما… جرّبي مرة ثانية، الرسالة تنتظركِ 💗";$("password").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:330});$("password").focus()}}
+function unlock(){if($("password").value.trim()===PASSWORD){$("passwordScreen").classList.add("hidden");$("world").classList.remove("hidden");$("floatTools").classList.remove("hidden");petalRain(35);updateCounters();setInterval(updateCounters,1000);initFlowers();initGame();renderQuest();setupUploads()}else{$("error").textContent="مو هذا الرمز يا سما… جرّبي مرة ثانية، الرسالة تنتظركِ 💗";$("password").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:330});$("password").focus()}}
 $("unlock").addEventListener("click",unlock);$("password").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
 function daysSince(date){return Math.max(0,Math.floor((Date.now()-date.getTime())/86400000))}
 function splitElapsed(start){let ms=Math.max(0,Date.now()-start.getTime());return {days:Math.floor(ms/86400000),hours:Math.floor(ms%86400000/3600000),mins:Math.floor(ms%3600000/60000),secs:Math.floor(ms%60000/1000)}}
-function updateCounters(){let diff=Math.max(0,newYear.getTime()-Date.now());let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$("cdDays").textContent=String(d).padStart(2,"0");$("cdHours").textContent=String(h).padStart(2,"0");$("cdMins").textContent=String(m).padStart(2,"0");$("cdSecs").textContent=String(s).padStart(2,"0");$("countCaption").textContent=diff===0?"بدأ عام 2027… وكل عام وأنتِ أجمل بداياتي.":"إلى بداية 1 يناير 2027… وأجمل ما في البداية أنكِ فيها."; const rel=splitElapsed(relationshipStart);$("relDays").textContent=rel.days.toLocaleString("ar");$("relHours").textContent=String(rel.hours).padStart(2,"0");$("relMins").textContent=String(rel.mins).padStart(2,"0");$("relSecs").textContent=String(rel.secs).padStart(2,"0");$("relationshipDays").textContent=rel.days.toLocaleString("ar");$("confessionDays").textContent=daysSince(confessionStart).toLocaleString("ar")}
+function updateCounters(){let diff=Math.max(0,newYear.getTime()-Date.now());let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$("cdDays").textContent=String(d).padStart(2,"0");$("cdHours").textContent=String(h).padStart(2,"0");$("cdMins").textContent=String(m).padStart(2,"0");$("cdSecs").textContent=String(s).padStart(2,"0");$("countCaption").textContent=diff===0?"بدأ عام 2027… وكل عام وأنتِ أجمل بداياتي.":"إلى بداية 1 يناير 2027… وأجمل ما في البداية أنكِ فيها."; const rel=splitElapsed(relationshipStart);$("relDays").textContent=rel.days.toLocaleString("ar");$("relHours").textContent=String(rel.hours).padStart(2,"0");$("relMins").textContent=String(rel.mins).padStart(2,"0");$("relSecs").textContent=String(rel.secs).padStart(2,"0");}
 const flowerData=[["🌹","وردة العام","يا نهاية عامي ويا بداية عامي الذي أتى… كل عام وأنتِ قدري السعيد.","01"],["🌷","وردة الحظ","وجودكِ في حياتي أجمل شيء… عساكِ حولي طول العمر.","02"],["🌸","مسك الختام","يا غرام العام يا مسك الختام، أنتِ أجمل شيء بالعام الجديد.","03"],["🌼","زهرة العنوان","يا حلو عام بدأ وأنتِ عنوانه، ويا زين حظي لا غديتِ أنتِ أعوامه.","04"],["🪻","أول خاطر","سنة جديدة وأنتِ أول من طرا في بال قلب ما عشق غيركِ أحد.","05"],["🌺","وردة الأبد","سينتهي عام أحببتكِ فيه كثيرًا، ويبدأ عام أعشقكِ به للأبد.","06"],["💐","باقة سما","كل عام وأنتِ حبيبتي التي يبدأ بها العمر ويكتمل بها.","♡"],["🪷","أمنية السنة","أتمنى أن تحمل لكِ السنة الجديدة فرحًا يشبه قلبكِ، وأيامًا تليق بكِ.","✦"]];
 function initFlowers(){const grid=$("flowerGrid");if(grid.dataset.ready)return;grid.dataset.ready="1";flowerData.forEach(([emoji,title,msg,num])=>{const b=document.createElement("button");b.className="flower-card";b.innerHTML="<span>"+emoji+"</span><small>رسالة "+num+"</small><b>"+title+"</b><small>المسي الوردة لفتح كلماتها</small>";b.addEventListener("click",()=>{b.classList.add("opened");b.querySelector("small:last-child").textContent=msg;b.querySelector("span").textContent="✨";bloomAt(b);petalRain(4)});grid.appendChild(b)})}
 const secretSlots=[2,6,9,16,22];let found=new Set();
@@ -207,6 +282,28 @@ function bloomAt(el){const r=el.getBoundingClientRect();const b=document.createE
 function bloomBurst(e){petalRain(32);if(e&&e.currentTarget)bloomAt(e.currentTarget);toast("باقة ورد كاملة لسما 💐")}
 function heartBurst(e){for(let i=0;i<9;i++){const h=document.createElement("span");h.className="bloom";h.textContent=i%2?"♡":"💗";h.style.left=((e.clientX||window.innerWidth/2)+(Math.random()-.5)*100)+"px";h.style.top=((e.clientY||window.innerHeight-30)+(Math.random()-.5)*70)+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),1300)}}
 function toggleCinema(){$("cinemaMode").classList.toggle("show");if($("cinemaMode").classList.contains("show"))petalRain(14)}
+
+
+const chapterContent=[
+ {icon:"🌷",title:"هنا بدأت الحكاية",text:"18 أغسطس… يوم عادي في التقويم، لكنه صار عندي تاريخ له معنى ثاني. من هنا بدأت حكايتنا، وصرت أنتبه لتفاصيل ما كنت أعطيها نفس الاهتمام.",foot:"بداية صغيرة… بس مكانها كبير عندي."},
+ {icon:"💗",title:"اليوم اللي قلت لكِ فيه",text:"24 أغسطس… اليوم اللي قررت فيه ما أخلي اللي بقلبي ساكت. يمكن كنت مرتبك، بس كنت متأكد إني أبغى أكون صريح معك.",foot:"بعض الاعترافات تظل عالقة بالقلب."},
+ {icon:"✨",title:"صفحة نكتبها سوا",text:"مع بداية سنة جديدة، ما أبي أطلب أيامًا كاملة. أبي أيامًا حقيقية؛ نضحك فيها، نتفاهم، ونتعلم كيف نكون أحنّ على بعض.",foot:"والباقي نخليه للأيام الحلوة."}
+];
+function showChapter(i,button){const d=chapterContent[i];document.querySelectorAll(".chapter-tab").forEach((b,n)=>{b.classList.toggle("active",n===i);b.setAttribute("aria-selected",n===i?"true":"false")});$("chapterNumber").textContent="0"+(i+1)+" / 03";$("chapterIcon").textContent=d.icon;$("chapterTitle").textContent=d.title;$("chapterText").textContent=d.text;$("chapterFoot").textContent=d.foot;$("chapterProgress").style.width=((i+1)/3*100)+"%";$("chapterCard").animate([{opacity:.35,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:380})}
+const questStages=[
+ {symbol:"💌",title:"لو رجعنا لأول يوم…",question:"إيش أكثر شيء تحبين نحتفظ فيه من بدايتنا؟",options:["أول سوالفنا","أول ضحكة","أول إحساس بالقرب"]},
+ {symbol:"🌙",title:"لو عندنا ليلة لنا…",question:"كيف تحبين تكون؟",options:["مشي وسوالف طويلة","جلسة هادئة وأغنية","ضحك وذكريات وصور"]},
+ {symbol:"🌸",title:"وأمنية للسنة الجديدة…",question:"إيش تختارين لنا؟",options:["نفهم بعض أكثر","نصنع ذكريات أكثر","نكون سند لبعض دائمًا"]}
+];
+let questIndex=0;
+function chooseQuest(stage,choice){if(stage!==questIndex)return;const lines=[
+ ["أول سوالفنا… لأنها كانت بداية شيء ما كنت أعرف إنه بيصير غالي لهالدرجة.","أول ضحكة… للحين أتمنى أكون سببها كل يوم.","أول إحساس بالقرب… ومن وقتها وأنا أقدّر وجودك أكثر."],
+ ["مشي وسوالف طويلة… أهم شيء تكونين مرتاحة وأنا أسمعك.","جلسة هادئة وأغنية… وأحلى شيء إنك تكونين معي.","ضحك وذكريات وصور… أشياء نرجع لها ونبتسم."],
+ ["نفهم بعض أكثر… لأن الفهم عندي من أجمل أشكال الحب.","نصنع ذكريات أكثر… ونخلي لنا حكايات نحكيها.","نكون سند لبعض دائمًا… في الحلو والصعب."]
+ ];$("questReward").textContent=lines[stage][questStages[stage].options.indexOf(choice)];$("questReward").classList.remove("hidden");$("questNext").classList.remove("hidden");document.querySelectorAll(".quest-options button").forEach(b=>b.disabled=true);$("questTrack").style.width=((stage+1)/3*100)+"%"}
+function renderQuest(){const d=questStages[questIndex];$("questStep").textContent="المحطة "+(questIndex+1)+" من 3";$("questStage").innerHTML='<div class="quest-symbol">'+d.symbol+'</div><h3>'+d.title+'</h3><p>'+d.question+'</p><div class="quest-options">'+d.options.map((o,i)=>'<button onclick="chooseQuest('+questIndex+',\''+o.replace(/'/g,"\\'")+'\')">'+o+'</button>').join("")+'</div>';$("questReward").classList.add("hidden");$("questNext").classList.add("hidden")}
+function nextQuest(){if(questIndex<2){questIndex++;renderQuest()}else{$("questStage").innerHTML='<div class="quest-symbol">💞</div><h3>وصلتِ لآخر الطريق</h3><p>والحقيقة؟ كل الطرق كانت توصل لنفس المكان… إلى قلبي يا سما.</p>';$("questReward").textContent="أجمل اختيار عندي هو إننا نختار بعض كل يوم، بالاهتمام والصدق والضحكة الحلوة. — وضاح";$("questReward").classList.remove("hidden");$("questNext").classList.add("hidden");petalRain(30)}}
+function setupUploads(){const photoInput=$("memoryUpload");photoInput.addEventListener("change",()=>{const grid=$("uploadPreview");grid.innerHTML="";[...photoInput.files].forEach((file,i)=>{if(!file.type.startsWith("image/"))return;const url=URL.createObjectURL(file);const card=document.createElement("div");card.className="photo-card";const frame=document.createElement("div");frame.className="photo-frame";const img=document.createElement("img");img.src=url;img.alt="ذكرى مضافة "+(i+1);frame.appendChild(img);const label=document.createElement("b");label.textContent=file.name;card.append(frame,label);grid.appendChild(card)})});const audioInput=$("voiceUpload");audioInput.addEventListener("change",()=>{const file=audioInput.files[0];if(!file)return;const player=$("voicePreview");if(player.dataset.url)URL.revokeObjectURL(player.dataset.url);const url=URL.createObjectURL(file);player.dataset.url=url;player.src=url;player.classList.remove("hidden");player.load()})}
 
 function openFinalGift(){const letter=$("giftLetter");if(!letter.classList.contains("hidden"))return;letter.classList.remove("hidden");$("giftSeal").textContent="✦";$("openGift").textContent="انفتحت لكِ من القلب ♡";$("openGift").disabled=true;$("openGift").style.opacity=".65";petalRain(32);setTimeout(()=>letter.scrollIntoView({behavior:"smooth",block:"center"}),180)}
 function revealPromise(which){const messages={promise1:"أوعدك إني أحاول أفهمك قبل ما أرد، وأسمعك حتى في الأيام اللي يكون الكلام فيها صعب.",promise2:"أتمنى لك سنة فيها راحة بال، وضحكة من قلبك، وأشياء كثيرة تجي على قد أمنياتك.",promise3:"يا سما… وجودك مو شيء عابر عندي. أحبك، وأتمنى كل سنة نكون أقرب وأحلى."};$("promiseReveal").textContent=messages[which];petalRain(9)}

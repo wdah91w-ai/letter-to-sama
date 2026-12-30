@@ -284,7 +284,7 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
         <div class="wish-box"><label for="yearWish">أمنية صغيرة لسنة 2027</label><div class="wish-row"><input id="yearWish" maxlength="120" type="text" placeholder="اكتبي أمنيتك هنا…"><button class="btn small" id="saveWish" type="button">أحفظها ✦</button></div><div id="wishReply" class="game-status" aria-live="polite"></div></div>
       </section>
       
-<section class="section" id="yearbook"><div class="section-head"><div class="eyebrow">TWELVE CHAPTERS · ONE YEAR</div><h2 class="section-title">ألبوم 2027 — ذكرى لكل شهر</h2><p>اكتبي ذكرى كل شهر وأضيفي صورتها. زر السينما يعرض صفحات السنة بتتابع هادئ.</p></div><div class="yearbook-panel"><div class="yearbook-grid" id="monthGrid"></div><div class="yearbook-actions"><button class="btn" id="playYearFilm" type="button">شاهدي فيلم 2027 ✨</button></div><p class="calendar-note" id="yearbookStatus">تُحفظ الملاحظات والصور المصغّرة في هذا المتصفح فقط.</p></div></section>
+<section class="section" id="yearbook"><div class="section-head"><div class="eyebrow">TWELVE CHAPTERS · ONE YEAR</div><h2 class="section-title">ألبوم 2027 — ذكرى لكل شهر</h2><p>اكتبي ذكرى كل شهر وأضيفي صورتها. زر السينما يعرض صفحات السنة بتتابع هادئ.</p></div><div class="yearbook-panel"><div class="yearbook-grid" id="monthGrid"></div><div class="yearbook-actions"><button class="btn" id="playYearFilm" type="button">شاهدي فيلم 2027 ✨</button><button class="btn ghost small" id="exportYearbook" type="button">نزّلي نسخة الألبوم للمشاركة</button><label class="month-open" for="importYearbookFile" style="cursor:pointer">استوردي ألبوم من جهاز آخر<input id="importYearbookFile" type="file" accept="application/json,.json" hidden></label></div><p class="calendar-note" id="yearbookStatus">يمكن حفظ الألبوم محلياً أو تنزيل نسخة JSON لمشاركتها واستيرادها على جهاز آخر.</p></div></section>
 <section class="section" id="calendar"><div class="section-head"><div class="eyebrow">OUR LITTLE PLANS</div><h2 class="section-title">تقويم مواعيدنا في 2027</h2><p>موعد قهوة، ليلة فيلم، أو ذكرى نحب ننتظرها.</p></div><div class="calendar-panel"><div class="calendar-form"><input id="eventDate" type="date" min="2027-01-01" max="2027-12-31" aria-label="تاريخ الموعد"><input id="eventName" type="text" maxlength="70" placeholder="اسم الموعد أو الفعالية" aria-label="اسم الموعد"><button class="btn small" id="addEvent" type="button">أضيفي الموعد</button></div><div class="calendar-list" id="calendarList"></div><div class="calendar-actions"><button class="btn ghost small" id="shareEvents" type="button">جهّزي نسخة للمشاركة</button></div><textarea id="eventsExportText" readonly hidden aria-label="نص المواعيد للمشاركة"></textarea><p class="calendar-note" id="calendarStatus" aria-live="polite">المواعيد محفوظة في هذا المتصفح. للمشاركة بين جهازين، انسخي النص وأرسليه للشخص الثاني.</p></div></section>
 
 <section class="section" id="games"><div class="section-head"><div class="eyebrow">PLAY A LITTLE</div><h2 class="section-title">وقت اللعب يا سما</h2><p>خمس ألعاب صغيرة وتحديات لطيفة لسنة 2027.</p></div>
@@ -445,6 +445,36 @@ $("fireworksBtn").addEventListener("click",launchCelebration);
   });
  }
  renderYearbook();
+ var exportBook=$("exportYearbook"),importBook=$("importYearbookFile");
+ if(exportBook)exportBook.addEventListener("click",function(){
+  try{
+   var backup={year:2027,memories:yearbook};
+   var blob=new Blob([JSON.stringify(backup)],{type:"application/json"});
+   var url=URL.createObjectURL(blob),link=document.createElement("a");
+   link.href=url;link.download="sama-yearbook-2027.json";document.body.appendChild(link);link.click();link.remove();
+   window.setTimeout(function(){URL.revokeObjectURL(url);},1200);
+   if(yearStatus)yearStatus.textContent="جهزت نسخة الألبوم للمشاركة. أرسلي ملف JSON واستورديه من الجهاز الثاني.";
+  }catch(err){if(yearStatus)yearStatus.textContent="تعذر تجهيز نسخة الألبوم؛ جربي متصفحاً آخر.";}
+ });
+ if(importBook)importBook.addEventListener("change",function(){
+  var file=importBook.files&&importBook.files[0];if(!file)return;
+  if(file.size>7*1024*1024){if(yearStatus)yearStatus.textContent="ملف النسخة كبير جداً.";importBook.value="";return;}
+  var reader=new FileReader();
+  reader.onload=function(){
+   try{
+    var backup=JSON.parse(reader.result);
+    if(!backup||backup.year!==2027||!Array.isArray(backup.memories)||backup.memories.length!==12)throw new Error("invalid backup");
+    yearbook=backup.memories.map(function(item){
+     item=item&&typeof item==="object"?item:{};
+     return {note:typeof item.note==="string"?item.note.slice(0,260):"",photo:typeof item.photo==="string"&&item.photo.indexOf("data:image/")===0&&item.photo.length<650000?item.photo:""};
+    });
+    if(!saveYearbook())throw new Error("storage full");
+    renderYearbook();if(yearStatus)yearStatus.textContent="تم استيراد ألبوم 2027 وحفظه على هذا الجهاز ♥";
+   }catch(err){if(yearStatus)yearStatus.textContent="ملف النسخة غير صالح أو مساحة المتصفح غير كافية.";}
+  };
+  reader.onerror=function(){if(yearStatus)yearStatus.textContent="تعذر قراءة ملف النسخة.";};
+  reader.readAsText(file);importBook.value="";
+ });
  if($("playYearFilm"))$("playYearFilm").addEventListener("click",function(){openCinema(0,true);});
  if($("cinemaNext"))$("cinemaNext").addEventListener("click",nextCinema);
  if($("cinemaPrev"))$("cinemaPrev").addEventListener("click",function(){showMonth(cinemaIndex-1);});
@@ -475,7 +505,7 @@ $("fireworksBtn").addEventListener("click",launchCelebration);
   var status=$("calendarStatus");status.textContent="النص جاهز للنسخ والإرسال. المواعيد الأصلية ما زالت محفوظة في هذا المتصفح.";
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(content).then(function(){status.textContent="تم نسخ نسخة المواعيد للمشاركة ♥";}).catch(function(){status.textContent="النص محدد وجاهز للنسخ والمشاركة.";});
  });
- var yearStatus=$("yearbookStatus");if(yearStatus)yearStatus.textContent="كل شهر له صفحة خاصة. الحفظ محلي في هذا المتصفح، والصور تُضغط تلقائياً لتقليل المساحة.";
+ var yearStatus=$("yearbookStatus");if(yearStatus)yearStatus.textContent="كل شهر له صفحة خاصة. نزّلي نسخة الألبوم وأرسليها لسما ثم استورديها على جهازها.";
 })();
 
 var canvas=$("sky"),ctx=null,stars=[];try{ctx=canvas.getContext("2d");}catch(err){ctx=null;}

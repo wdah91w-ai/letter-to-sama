@@ -80,16 +80,53 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
 @media(min-width:700px){.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.site-hero{padding:80px 0 55px}}
 @media(max-width:620px){.container{padding-inline:14px}.stage-inner{padding:24px 0 50px}.star-map{height:180px}.invite-details{gap:5px}.detail{padding:10px 3px}.detail b{font-size:14px}.detail small{font-size:10px}.game-grid{grid-template-columns:1fr}.reveal-grid{grid-template-columns:1fr}.memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:44px 0}.site-hero{padding:48px 0 32px}.site-nav a{padding:5px 9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Cinematic New Year sky */
+.sky-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 6%,rgba(130,100,150,.22),transparent 42%),linear-gradient(180deg,rgba(13,13,35,.18),transparent 45%,rgba(31,16,43,.16)}
+.moon-halo{position:absolute;top:7vh;right:13vw;width:clamp(125px,20vw,230px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,235,207,.17),rgba(233,194,187,.07) 48%,transparent 72%);filter:blur(4px);animation:moonBreathe 7s ease-in-out infinite}
+.moon{position:absolute;top:calc(7vh + clamp(24px,4vw,47px));right:calc(13vw + clamp(24px,4vw,47px));width:clamp(48px,7vw,78px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fffdf0 0,#f6e5d0 45%,#d7b8b2 100%);box-shadow:0 0 28px #f7e6d188,0 0 90px #e6c6d044}
+.cloud{position:absolute;width:clamp(260px,43vw,560px);height:clamp(75px,12vw,145px);border-radius:50%;filter:blur(22px);opacity:.2;background:radial-gradient(ellipse at 20% 65%,#a7a4d8 0 15%,transparent 43%),radial-gradient(ellipse at 48% 42%,#c9b8d5 0 20%,transparent 58%),radial-gradient(ellipse at 75% 64%,#8d9fca 0 16%,transparent 48%);mix-blend-mode:screen;animation:cloudDrift 34s ease-in-out infinite alternate}
+.cloud-a{left:-13vw;bottom:10vh;transform:scale(1.15)}
+.cloud-b{right:-15vw;top:29vh;opacity:.16;animation-duration:42s;animation-direction:alternate-reverse}
+.cloud-c{right:18vw;bottom:32vh;opacity:.12;transform:scale(.75);animation-duration:50s}
+.shooting-star{position:absolute;top:22%;left:71%;width:115px;height:1px;opacity:0;background:linear-gradient(90deg,transparent,#fff8e7,transparent);transform:rotate(-28deg);filter:drop-shadow(0 0 5px #fff3d4);animation:shoot 9s ease-in-out 2s infinite}
+@keyframes shoot{0%,72%,100%{opacity:0;transform:translate(0,0) rotate(-28deg)}74%{opacity:1}80%{opacity:0;transform:translate(-210px,105px) rotate(-28deg)}}
+@keyframes moonBreathe{50%{transform:scale(1.1);opacity:.72}}
+@keyframes cloudDrift{from{translate:-2vw 0}to{translate:5vw -2vh}}
+#scene1 .main-title{text-shadow:0 0 22px #efd39a55,0 0 64px #b58fc155}
+#scene1 .star-map{backdrop-filter:blur(4px);background:linear-gradient(145deg,#ffffff0b,#e98bab0c);box-shadow:inset 0 0 80px #e4d7ff12,0 12px 45px #09071942}
+#scene1 .star{filter:drop-shadow(0 0 8px #fff2cc)}
+.code-slots{align-items:center}
+.code-dash{font:400 27px Georgia,serif;color:var(--gold);padding:0 2px;text-shadow:0 0 18px #efd39a55}
+.invite-actions{align-items:center;margin-top:8px}
+.runaway-zone{position:relative;width:min(280px,100%);height:86px;display:block;flex:0 1 280px}
+.runaway-btn{position:absolute;left:8px;top:16px;white-space:nowrap;transition:left .2s ease,top .2s ease,transform .2s ease,filter .2s ease}
+.time-choice-row{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:7px}
+.time-choice-row small{color:#896c82;font-size:12px}
+.new-year-player{display:flex;align-items:center;justify-content:center;gap:22px;width:min(620px,100%);margin:35px auto 10px;padding:20px 24px;border:1px solid #efd39a38;border-radius:26px;background:linear-gradient(120deg,#ffffff0a,#e8bfd10c);box-shadow:0 18px 55px #08061155;backdrop-filter:blur(12px);text-align:left}
+.cd-disc{position:relative;flex:0 0 auto;width:clamp(106px,16vw,138px);aspect-ratio:1;border:1px solid #f4e3ce99;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#fff4db;background:repeating-radial-gradient(circle at 50% 50%,#b5a7b3 0 1px,#59485e 2px 3px,#c7b6c1 4px 5px,#3c3048 6px 7px),conic-gradient(from 25deg,#f3dfb2,#876c91,#f8e6d1,#6e596f,#f3dfb2);box-shadow:inset 0 0 18px #fff8,0 12px 35px #0006;isolation:isolate}
+.cd-disc:before{content:"";position:absolute;inset:12%;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 1px #21152b55,0 0 18px #fff5}
+.cd-disc.is-playing{animation:cdRotate 3.2s linear infinite}
+.disc-shine{position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 36%,#ffffff66 48%,transparent 58%);transform:rotate(22deg);pointer-events:none}
+.disc-label{position:relative;z-index:1;width:48%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 35% 25%,#fff6e8,#b87891 70%,#70435e);color:#48243f;font-size:clamp(10px,1.8vw,13px);font-weight:bold;box-shadow:0 0 0 5px #32243b55,0 0 0 7px #fff8}
+.disc-label small{font-size:18px;line-height:1.2}
+.disc-center{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;background:#34233a;border:1px solid #fff9}
+@keyframes cdRotate{to{transform:rotate(360deg)}}
+.music-copy h3{margin:2px 0;color:var(--gold);font:400 29px Georgia,serif}
+.music-copy p{margin:0 0 5px;color:var(--muted);font-size:13px;line-height:1.7}
+#musicStatus{font-size:11px;color:#e8c8d6}
+@media(max-width:560px){.moon{right:10vw}.moon-halo{right:5vw}.new-year-player{gap:15px;padding:16px}.music-copy h3{font-size:24px}.music-copy p{font-size:12px}.runaway-zone{width:230px;flex-basis:230px}}
+@media(prefers-reduced-motion:reduce){.moon-halo,.cloud,.shooting-star,.cd-disc.is-playing{animation:none!important}}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas><div class="ambient" id="ambient" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas><div class="ambient" id="ambient" aria-hidden="true"></div><div class="sky-atmosphere" aria-hidden="true"><div class="moon-halo"></div><div class="moon"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div><div class="shooting-star"></div></div>
 <section class="stage active" id="scene1" aria-label="مقدمة الدعوة">
   <div class="corner"><button class="round" id="sound1" type="button" aria-label="تشغيل اللحن">♫</button></div>
   <div class="container stage-inner">
-    <div class="hero-mark"><span>✦</span></div><div class="kicker">A NIGHT WRITTEN IN STARS</div>
-    <h1 class="main-title">مساءٌ يشبه الحكايات</h1>
-    <p class="lead">في مكان بعيد عن ضجيج الأيام، هناك نجوم خبّأت لكِ رسالة. المسِي ثلاث نجوم، وكل نجمة تكشف جزءاً من المفاجأة.</p>
+    <div class="hero-mark"><span>✦</span></div><div class="kicker">A NEW YEAR • A NEW LITTLE STORY</div>
+    <h1 class="main-title">عامٌ جديد، وحكايةٌ تشبهكِ</h1>
+    <p class="lead">تحت سماء هادئة، خبّأت لكِ النجوم بداية حكاية جديدة. المسِي ثلاث نجوم، ودعي كل واحدة تكشف لكِ لمعة من المفاجأة.</p>
     <div class="star-map" id="starMap" aria-label="خريطة نجوم تفاعلية">
       <button class="star" style="left:9%;top:23%" data-star="a" aria-label="النجمة الأولى" type="button">✦</button>
       <button class="star" style="left:25%;top:57%" data-star="b" aria-label="النجمة الثانية" type="button">✧</button>
@@ -107,7 +144,7 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
   <div class="corner"><button class="round" id="sound2" type="button" aria-label="تشغيل اللحن">♫</button></div>
   <div class="container stage-inner">
     <div class="panel"><div class="kicker">THE FIRST LITTLE SECRET</div><h2>تذكرة الدخول</h2><p>هناك تاريخ صغير يفتح الحكاية… شهر واحد، يوم واحد.</p>
-      <div class="code-slots" aria-label="الرمز المدخل"><span class="code-slot" id="s0">♡</span><span class="code-slot" id="s1">♡</span><span class="code-slot" id="s2">♡</span><span class="code-slot" id="s3">♡</span></div>
+      <div class="code-slots" aria-label="الرمز المدخل"><span class="code-slot" id="s0">♡</span><span class="code-dash" aria-hidden="true">-</span><span class="code-slot" id="s1">♡</span></div>
       <div class="pad" id="keypad">
         <button data-key="1" type="button">1</button><button data-key="2" type="button">2</button><button data-key="3" type="button">3</button>
         <button data-key="4" type="button">4</button><button data-key="5" type="button">5</button><button data-key="6" type="button">6</button>
@@ -130,7 +167,7 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
         <div class="detail"><b>✨ ذكرى جديدة</b><small>نختارها سوا</small></div>
       </div>
       <div class="invite-question">هل تقولين نعم لهذه الدعوة؟</div>
-      <div class="button-row"><button class="btn" id="acceptInvite" type="button">أقبل الدعوة ♥</button><button class="btn ghost" id="laterInvite" type="button">أريد أفكر شوي</button></div>
+      <div class="button-row invite-actions"><button class="btn" id="acceptInvite" type="button">أقبل الدعوة ♥</button><div class="runaway-zone" id="runawayZone"><button class="btn ghost runaway-btn" id="runawayInvite" type="button">لا أريد 😅</button></div></div><div class="time-choice-row"><button class="btn ghost" id="laterInvite" type="button">أحتاج وقت أفكر 🤍</button><small>راحتكِ أولاً، وماكو أي استعجال.</small></div>
       <div class="defer-panel" id="deferPanel" hidden>
         <h3>على راحتك يا سما 🤍</h3><p>ماكو استعجال أبداً. اختاري شنو يناسبك، والدعوة تبقى مفتوحة.</p>
         <div class="defer-options"><button type="button" data-defer="think">أحتاج وقت أفكر</button><button type="button" data-defer="later">نختار وقت ثاني</button><button type="button" data-defer="details">أريد تفاصيل أكثر</button></div>
@@ -146,7 +183,7 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
       <nav class="site-nav" aria-label="أقسام الحديقة"><a href="#letter">الرسالة</a><a href="#memories">الصور</a><a href="#games">الألعاب</a><a href="#mood">مزاجك</a><a href="#secrets">الرسائل</a><a href="#surprise">المفاجأة</a></nav>
     </div></header>
     <div class="container">
-      <section class="site-hero"><div class="eyebrow">WELCOME TO YOUR LITTLE WORLD</div><h1>وصلتِ إلى قلب الحكاية يا سما</h1><p class="lead">كل شيء هنا ينتظر لمستكِ. خذي وقتكِ، افتحي الرسائل، العبي، واختاري الذكرى التي تحبينها.</p><button class="btn subtle" id="startFilm" type="button">ابدئي الجولة ✦</button></section>
+      <section class="site-hero"><div class="eyebrow">WELCOME TO YOUR LITTLE WORLD</div><h1>وصلتِ إلى قلب الحكاية يا سما</h1><p class="lead">كل شيء هنا ينتظر لمستكِ. خذي وقتكِ، افتحي الرسائل، العبي، واختاري الذكرى التي تحبينها.</p><button class="btn subtle" id="startFilm" type="button">ابدئي الجولة ✦</button><div class="new-year-note"><span>✦</span> عامٌ جديد، وبدايةٌ أجمل مما نتخيل.</div></section>
       <section class="section" id="letter"><div class="section-head"><div class="eyebrow">WORDS FROM THE HEART</div><h2 class="section-title">رسالة من وضاح</h2><p>بعض الكلام يليق به أن يُقرأ على مهل.</p></div>
         <article class="letter-card"><h3>يا سما،</h3><p>أحب إنك مو بس شخص بحياتي؛ أحب إن وجودك يغيّر شكل اليوم كله. التفاصيل البسيطة تصير أحلى، واللحظات العادية تصير ذكريات أرجع لها وأبتسم. أتمنى أكون لكِ مكان ترتاحين فيه، وصوت يسمعك، ويد تكون قريبة وقت الفرح والتعب.</p>
           <p>ما أعدك بالكمال، لكن أعدك بالمحاولة: أسمع أكثر، أفهم أكثر، وأخلي أفعالي تسبق الكلام. وجودك غالي، ومشاعرك تستحق كل احترام واهتمام.</p><p>وأتمنى كل يوم جديد يضيف لحكايتنا شيئاً جميلاً، حتى لو كان بسيطاً مثل ضحكة أو رسالة أو لحظة هدوء.</p><p class="signature">— من وضاح، بكل المحبة ♥</p></article>
@@ -197,12 +234,17 @@ function toggleMusic(){var AC=window.AudioContext||window.webkitAudioContext;if(
 var foundStars=new Set();
 $("starMap").addEventListener("click",function(e){var star=e.target.closest("[data-star]");if(!star)return;var id=star.getAttribute("data-star");if(foundStars.has(id))return;foundStars.add(id);star.classList.add("found");petals(5);$("starHint").textContent="جمعتِ "+foundStars.size+" من 3 نجوم"+(foundStars.size>=3?" — انفتحت لكِ الدعوة ✨":" — بقيت نجوم قليلة.");if(foundStars.size>=3){$("enterCode").disabled=false;$("enterCode").textContent="افتحي الدعوة السرّية ✦";}});
 $("enterCode").addEventListener("click",function(){if(foundStars.size>=3)showStage(2);});$("back1").addEventListener("click",function(){showStage(1);});
-var code="";function drawCode(){for(var i=0;i<4;i++)$("s"+i).textContent=code[i]||"♡";}function resetCode(){code="";drawCode();}
-function checkCode(){if(code.length!==4)return;if(code==="0101"){$("codeError").textContent="صحيح… انفتحت الصفحة التالية ♥";window.setTimeout(function(){resetCode();showStage(3);petals(20);},450);}else{$("codeError").textContent="تلميح: اليوم الأول من الشهر الأول.";window.setTimeout(function(){$("codeError").textContent="";resetCode();},850);}}
-$("keypad").addEventListener("click",function(e){var b=e.target.closest("button[data-key]");if(!b)return;var k=b.getAttribute("data-key");if(k==="clear")resetCode();else if(k==="back")code=code.slice(0,-1);else if(code.length<4)code+=k;drawCode();checkCode();});
-document.addEventListener("keydown",function(e){if(!$("scene2").classList.contains("active"))return;if(/^[0-9]$/.test(e.key)&&code.length<4){code+=e.key;drawCode();checkCode();}else if(e.key==="Backspace"){code=code.slice(0,-1);drawCode();}});
+var code="";function drawCode(){$("s0").textContent=code[0]||"♡";$("s1").textContent=code[1]||"♡";}function resetCode(){code="";drawCode();}
+function checkCode(){if(code.length!==2)return;if(code==="11"){$("codeError").textContent="صحيح… 1-1، وانفتحت الحكاية ♥";window.setTimeout(function(){resetCode();showStage(3);petals(20);},450);}else{$("codeError").textContent="تلميح: الأول من الشهر، والأول من اليوم.";window.setTimeout(function(){$("codeError").textContent="";resetCode();},850);}}
+$("keypad").addEventListener("click",function(e){var b=e.target.closest("button[data-key]");if(!b)return;var k=b.getAttribute("data-key");if(k==="clear")resetCode();else if(k==="back")code=code.slice(0,-1);else if(code.length<2)code+=k;drawCode();checkCode();});
+document.addEventListener("keydown",function(e){if(!$("scene2").classList.contains("active"))return;if(e.key==="-"&&code.length===1){e.preventDefault();return;}if(/^[0-9]$/.test(e.key)&&code.length<2){code+=e.key;drawCode();checkCode();}else if(e.key==="Backspace"){code=code.slice(0,-1);drawCode();}});
 $("acceptInvite").addEventListener("click",function(){$("deferPanel").hidden=true;petals(36);showStage(4);});
 $("laterInvite").addEventListener("click",function(){$("deferPanel").hidden=false;$("deferReply").textContent="";$("deferPanel").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"nearest"});});
+var runawayPhrases=["لحظة، فكّري مرة ثانية 😂","مو بهالسرعة!","شكلك مستعجلة 😅","يمكن تعطيني فرصة؟","زر الرفض اليوم رياضي!","أمسكيني إذا تقدرين 💨"];
+var runawayIndex=0;
+function dodgeInvite(){var zone=$("runawayZone"),btn=$("runawayInvite");if(!zone||!btn)return;var maxX=Math.max(0,zone.clientWidth-btn.offsetWidth),maxY=Math.max(0,zone.clientHeight-btn.offsetHeight);btn.style.left=Math.round(Math.random()*maxX)+"px";btn.style.top=Math.round(Math.random()*maxY)+"px";btn.textContent=runawayPhrases[runawayIndex++%runawayPhrases.length];btn.style.transform="rotate("+(Math.random()*8-4)+"deg) scale(.97)";window.setTimeout(function(){btn.style.transform="";},220);}
+$("runawayInvite").addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")dodgeInvite();});
+$("runawayInvite").addEventListener("click",function(e){e.preventDefault();dodgeInvite();});
 $("deferPanel").addEventListener("click",function(e){var choice=e.target.closest("[data-defer]");if(!choice)return;var replies={think:"أكيد يا سما. خذي وقتك، والدعوة تبقى مفتوحة من غير أي استعجال. 🤍",later:"اتفقنا. نختار وقتاً يكون مريحاً لكِ، والأهم تكونين مبسوطة. 🌙",details:"التفاصيل نختارها سوا: المكان والوقت والشيء اللي يفرّحك. ✨"};$("deferReply").textContent=replies[choice.dataset.defer]||"على راحتك دائماً. ♥";});
 $("returnInvite").addEventListener("click",function(){$("deferPanel").hidden=true;$("laterInvite").focus();});
 var canvas=$("sky"),ctx=null,stars=[];try{ctx=canvas.getContext("2d");}catch(err){ctx=null;}

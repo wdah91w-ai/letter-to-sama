@@ -300,7 +300,7 @@ $("returnInvite").addEventListener("click",function(){$("deferPanel").hidden=tru
 
 function updateYearCountdown(){
  var el=$("yearCountdown"),caption=$("countdownCaption");if(!el)return;
- var now=new Date(),target=new Date(now.getFullYear()<2027?2027:now.getFullYear()+1,0,1,0,0,0,0),diff=Math.max(0,target-now);
+ var now=new Date(),target=new Date(2027,0,1,0,0,0,0),diff=Math.max(0,target-now);
  var days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);
  var pad=function(v){return String(v).padStart(2,"0");};
  el.textContent=pad(days)+" : "+pad(hours)+" : "+pad(mins)+" : "+pad(secs);

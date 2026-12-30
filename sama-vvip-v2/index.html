@@ -158,6 +158,39 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
 .cloud-c{right:12vw;bottom:27vh;opacity:.18;transform:scale(.92);animation-duration:50s}
 @media(max-width:700px){.media-grid{grid-template-columns:1fr}.activity-grid{grid-template-columns:1fr}.activity-card{min-height:105px}.new-year-player{max-width:500px}}
 @media(max-width:560px){.wish-row{flex-direction:column}.countdown-panel{padding:9px 16px}.countdown-panel strong{letter-spacing:2px}}
+
+[hidden]{display:none!important}
+.secret-envelope,.media-card,.calendar-panel,.yearbook-panel{border:1px solid #efd39a35;border-radius:22px;background:linear-gradient(145deg,#ffffff0d,#e8bfd10b);padding:20px;box-shadow:0 18px 45px #00000018}
+.secret-envelope{text-align:center;max-width:760px;margin:auto}.secret-envelope h3{color:var(--gold);font:400 27px/1.5 Georgia,serif}
+.secret-letter-body{margin:18px auto 0;padding:20px;max-width:640px;border:1px solid #efd39a55;border-radius:18px;background:#fff8f20a;text-align:right;line-height:2}
+.media-room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.media-card{min-width:0}.media-card h3{margin:0 0 8px;color:var(--gold);font-size:17px}
+.media-card p,.media-footnote{font-size:12px;color:var(--muted);margin:5px 0 12px}.media-card input[type=file]{display:block;width:100%;max-width:100%;font-size:11px;color:var(--muted);margin:7px 0}
+.media-video{display:block;width:100%;max-height:300px;border-radius:14px;background:#090710;margin-top:12px}.media-audio{width:100%;margin-top:12px}
+.cd-panel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}.cd-disc{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#f9e9d8 0 5%,#5f405d 6% 10%,#c9a6a6 11% 13%,#272033 14% 22%,#b58f9e 23% 24%,#31253c 25% 44%,#e0c3b9 45% 48%,#54405a 49% 70%,#1a1424 71%);box-shadow:0 8px 28px #0007,inset 0 0 0 1px #ffffff44}
+.cd-disc:before{content:"2027";font:12px Georgia,serif;color:#fff3e7;position:absolute;top:23px;letter-spacing:2px}.cd-disc:after{content:"♥";position:absolute;top:54px;color:#edc8d3;font-size:18px}
+.cd-disc.spinning{animation:cdSpin 3.2s linear infinite}@keyframes cdSpin{to{transform:rotate(360deg)}}
+.voice-wave{height:44px;display:flex;align-items:center;justify-content:center;gap:3px;margin:12px 0;overflow:hidden}.voice-wave span{display:block;width:3px;border-radius:8px;background:linear-gradient(180deg,#f4d8a8,#d887aa);height:var(--bar,15px);opacity:.72}
+.voice-card.playing .voice-wave span{animation:wavePulse .8s ease-in-out infinite alternate;animation-delay:var(--delay,0s)}@keyframes wavePulse{to{transform:scaleY(.28);opacity:1}}
+.yearbook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.month-card{border:1px solid #ffffff22;background:#ffffff08;border-radius:17px;padding:12px;min-width:0}
+.month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.month-head strong{color:var(--gold)}
+.month-open{border:1px solid #efd39a55;background:#efd39a10;border-radius:10px;padding:5px 9px;font-size:11px}
+.month-card textarea{width:100%;min-height:66px;resize:vertical;border:1px solid #ffffff24;background:#100b19;color:var(--cream);border-radius:11px;padding:9px;font:12px/1.7 Tahoma,sans-serif}
+.month-card input[type=file]{width:100%;font-size:10px;color:var(--muted);margin:7px 0}.month-card img{width:100%;max-height:120px;object-fit:cover;border-radius:11px;margin-top:8px}
+.month-save{padding:7px 12px;border:1px solid #efd39a77;background:#efd39a18;border-radius:10px;color:#fff3e6;font-size:11px}.month-status{display:block;min-height:18px;margin-top:5px;color:#e8c6d6;font-size:10px}
+.yearbook-actions,.calendar-form,.calendar-actions,.cinema-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px;margin-top:15px}
+.year-cinema{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;background:#080610ed;backdrop-filter:blur(16px)}.year-cinema.show{display:flex;animation:sceneIn .45s ease both}
+.cinema-card{position:relative;width:min(760px,100%);max-height:92svh;overflow:auto;text-align:center;padding:26px 20px;border:1px solid #efd39a66;border-radius:24px;background:linear-gradient(145deg,#2c1b33,#100b19);box-shadow:0 22px 80px #0009}
+.cinema-card h3{font:400 clamp(27px,6vw,42px)/1.3 Georgia,serif;color:var(--gold);margin:12px 0}.cinema-card p{color:#f4e3e7;line-height:2;min-height:54px}
+.cinema-card img{display:block;max-width:100%;max-height:46svh;object-fit:contain;margin:12px auto;border-radius:14px}
+.cinema-close{position:absolute;top:10px;left:12px;width:40px;height:40px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff10;font-size:24px}
+.cinema-progress{font-size:11px;letter-spacing:2px;color:#e9c9d6}.cinema-controls button{border:1px solid #efd39a66;background:#efd39a12;border-radius:12px;padding:9px 15px;color:var(--cream)}
+.calendar-form input{min-width:0;max-width:100%;border:1px solid #ffffff2d;background:#100b19;border-radius:12px;padding:10px;color:var(--cream);font:13px Tahoma,sans-serif}.calendar-form input[type=text]{flex:1}
+.calendar-list{display:grid;gap:8px;margin-top:15px}.calendar-event{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ffffff1d;border-radius:12px;background:#ffffff08;text-align:right}
+.calendar-event span{font-size:13px}.calendar-event small{display:block;color:var(--gold);font-size:10px}.calendar-event button{border:0;background:#ffffff10;border-radius:9px;padding:6px 9px;color:#f6d5df}
+.calendar-note{font-size:11px;color:var(--muted);line-height:1.8}#eventsExportText{width:100%;min-height:76px;margin-top:12px;border:1px solid #ffffff28;border-radius:12px;padding:10px;background:#100b19;color:var(--cream);font:12px/1.7 Tahoma,sans-serif}
+@media(max-width:680px){.media-room-grid{grid-template-columns:1fr}.yearbook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.month-card{padding:9px}.cinema-card{padding:24px 14px}.calendar-form{display:grid;grid-template-columns:1fr;width:100%}.calendar-form input,.calendar-form button{width:100%}}
+@media(max-width:390px){.yearbook-grid{grid-template-columns:1fr}.cd-disc{width:120px;height:120px}}
+
 </style>
 </head>
 <body>
@@ -221,11 +254,23 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
   <div id="app4">
     <header class="site-header"><div class="container">
       <div class="site-bar"><div class="brand">حديقة سما السرّية<small>A PLACE MADE OF MEMORIES</small></div><div class="site-actions"><button class="round" id="musicToggle" type="button" aria-label="تشغيل لحن هادئ">♫</button><button class="round" id="petalToggle" type="button" aria-label="إطلاق الورد">✿</button></div></div>
-      <nav class="site-nav" aria-label="أقسام الحديقة"><a href="#letter">الرسالة</a><a href="#memories">الصور</a><a href="#activities">فعاليات 2027</a><a href="#games">الألعاب</a><a href="#mood">مزاجك</a><a href="#secrets">الرسائل</a><a href="#surprise">المفاجأة</a></nav>
+      <nav class="site-nav" aria-label="أقسام الحديقة"><a href="#letter">الرسالة</a><a href="#cinemaRoom">السينما</a><a href="#memories">الصور</a><a href="#activities">فعاليات 2027</a><a href="#yearbook">ألبوم السنة</a><a href="#calendar">مواعيدنا</a><a href="#games">الألعاب</a><a href="#mood">مزاجك</a><a href="#secrets">الرسائل</a><a href="#surprise">المفاجأة</a></nav>
     </div></header>
     <div class="container">
       <section class="site-hero"><div class="eyebrow">WELCOME TO YOUR LITTLE WORLD</div><h1>وصلتِ إلى قلب الحكاية يا سما</h1><p class="lead">كل شيء هنا ينتظر لمستكِ. خذي وقتكِ، افتحي الرسائل، العبي، واختاري الذكرى التي تحبينها.</p><button class="btn subtle" id="startFilm" type="button">ابدئي الجولة ✦</button>      <button class="btn subtle celebration-trigger" id="fireworksBtn" type="button">أطلقي احتفال 2027 ✨</button></section>
-      <section class="section" id="letter"><div class="section-head"><div class="eyebrow">WORDS FROM THE HEART</div><h2 class="section-title">رسالة من وضاح</h2><p>بعض الكلام يليق به أن يُقرأ على مهل.</p></div>
+      
+<section class="section" id="secretLetter"><div class="section-head"><div class="eyebrow">A LETTER JUST FOR YOU</div><h2 class="section-title">الرسالة التي انتظرت قبول الدعوة</h2><p>ظرف صغير ينفتح بعد وصولكِ إلى الحديقة.</p></div><div class="secret-envelope"><div style="font-size:38px">💌</div><h3>إلى سما، من وضاح</h3><p>مو كل الكلام ينقال من أول لحظة… بعضه نخليه برسالة تنفتح بهدوء.</p><button class="btn small" id="openSecretLetter" type="button">افتحي الظرف</button><article class="secret-letter-body" id="secretLetterBody" hidden><p>يا سما،</p><p>أريد تكون 2027 سنة خفيفة على قلبك، مليانة أشياء تفرّحك، وأيام تحسين بيها إنك مسموعة ومقدّرة. وأتمنى أكون شخص يضيف لراحتك، مو عبء عليها؛ يسمعك وقت الكلام، ويحترم سكوتك وقت تحتاجين هدوء.</p><p>ما أريد من السنة وعد كبير؛ أريد تفاصيل صادقة، ووقت حلو، وذكريات نختارها سوا.</p><p class="signature">— وضاح ♥</p></article></div></section>
+<section class="section" id="cinemaRoom"><div class="section-head"><div class="eyebrow">OUR LITTLE PRIVATE CINEMA</div><h2 class="section-title">سينما الذكريات وموسيقى 2027</h2><p>مساحة للفيديوهات والتسجيل والصوت. اختاري الملفات من جهازك لمعاينتها هنا.</p></div>
+<div class="media-room-grid">
+<article class="media-card"><h3>🎞️ رسالة وضاح</h3><p>فيديو الرسالة القصيرة.</p><input id="letterVideoFile" type="file" accept="video/*"><video class="media-video" id="letterVideo" controls playsinline preload="metadata" hidden></video><small class="media-footnote" id="letterVideoStatus">اختاري ملف الفيديو لعرضه.</small></article>
+<article class="media-card"><h3>🎬 فيلم الذكريات</h3><p>الفيديو الأطول للذكريات.</p><input id="memoryVideoFile" type="file" accept="video/*"><video class="media-video" id="memoryVideo" controls playsinline preload="metadata" hidden></video><small class="media-footnote" id="memoryVideoStatus">اختاري ملف الفيديو لعرضه.</small></article>
+<article class="media-card"><h3>✨ فيديو العام الجديد</h3><p>فيديو استقبال 2027.</p><input id="newYearVideoFile" type="file" accept="video/*"><video class="media-video" id="newYearVideo" controls playsinline preload="metadata" hidden></video><small class="media-footnote" id="newYearVideoStatus">اختاري ملف الفيديو لعرضه.</small></article>
+<article class="media-card voice-card" id="voiceCard"><h3>🎙️ تسجيل وضاح الصوتي</h3><p>موجة صوتية تتفاعل أثناء التشغيل.</p><div class="voice-wave" id="voiceWave" aria-hidden="true"></div><input id="voiceAudioFile" type="file" accept="audio/*"><audio class="media-audio" id="voiceAudio" controls preload="metadata" hidden></audio><small class="media-footnote" id="voiceAudioStatus">اختاري التسجيل الصوتي لبدء الاستماع.</small></article>
+<article class="media-card cd-panel"><h3>💿 قرص أغنية العام الجديد</h3><button class="cd-button" id="cdPlay" type="button" aria-label="تشغيل أو إيقاف أغنية العام الجديد"><span class="cd-disc" id="cdDisc"></span></button><input id="newYearAudioFile" type="file" accept="audio/*"><audio class="media-audio" id="newYearAudio" controls preload="metadata" hidden></audio><small class="media-footnote" id="cdStatus">يمكنك اختيار ملف الأغنية؛ وبدونه يعمل لحن تجريبي مدمج.</small></article>
+</div><p class="media-footnote" style="text-align:center;margin-top:14px">تنبيه: الملفات المختارة هنا تُعايَن داخل هذا المتصفح وعلى هذا الجهاز فقط، ولا تُرفع تلقائياً إلى الموقع أو تظهر على جهاز آخر.</p>
+</section>
+
+<section class="section" id="letter"><div class="section-head"><div class="eyebrow">WORDS FROM THE HEART</div><h2 class="section-title">رسالة من وضاح</h2><p>بعض الكلام يليق به أن يُقرأ على مهل.</p></div>
         <article class="letter-card"><h3>يا سما،</h3><p>أحب إنك مو بس شخص بحياتي؛ أحب إن وجودك يغيّر شكل اليوم كله. التفاصيل البسيطة تصير أحلى، واللحظات العادية تصير ذكريات أرجع لها وأبتسم. أتمنى أكون لكِ مكان ترتاحين فيه، وصوت يسمعك، ويد تكون قريبة وقت الفرح والتعب.</p>
           <p>ما أعدك بالكمال، لكن أعدك بالمحاولة: أسمع أكثر، أفهم أكثر، وأخلي أفعالي تسبق الكلام. وجودك غالي، ومشاعرك تستحق كل احترام واهتمام.</p><p>وأتمنى كل يوم جديد يضيف لحكايتنا شيئاً جميلاً، حتى لو كان بسيطاً مثل ضحكة أو رسالة أو لحظة هدوء.</p><p class="signature">— من وضاح، بكل المحبة ♥</p></article>
       </section>
@@ -238,7 +283,11 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
         </div><div class="activity-reply" id="activityReply" aria-live="polite">اختاري فعالية، وأحفظ لكِ اختيارك هنا خلال الزيارة.</div>
         <div class="wish-box"><label for="yearWish">أمنية صغيرة لسنة 2027</label><div class="wish-row"><input id="yearWish" maxlength="120" type="text" placeholder="اكتبي أمنيتك هنا…"><button class="btn small" id="saveWish" type="button">أحفظها ✦</button></div><div id="wishReply" class="game-status" aria-live="polite"></div></div>
       </section>
-      <section class="section" id="games"><div class="section-head"><div class="eyebrow">PLAY A LITTLE</div><h2 class="section-title">وقت اللعب يا سما</h2><p>خمس ألعاب صغيرة وتحديات لطيفة لسنة 2027.</p></div>
+      
+<section class="section" id="yearbook"><div class="section-head"><div class="eyebrow">TWELVE CHAPTERS · ONE YEAR</div><h2 class="section-title">ألبوم 2027 — ذكرى لكل شهر</h2><p>اكتبي ذكرى كل شهر وأضيفي صورتها. زر السينما يعرض صفحات السنة بتتابع هادئ.</p></div><div class="yearbook-panel"><div class="yearbook-grid" id="monthGrid"></div><div class="yearbook-actions"><button class="btn" id="playYearFilm" type="button">شاهدي فيلم 2027 ✨</button></div><p class="calendar-note" id="yearbookStatus">تُحفظ الملاحظات والصور المصغّرة في هذا المتصفح فقط.</p></div></section>
+<section class="section" id="calendar"><div class="section-head"><div class="eyebrow">OUR LITTLE PLANS</div><h2 class="section-title">تقويم مواعيدنا في 2027</h2><p>موعد قهوة، ليلة فيلم، أو ذكرى نحب ننتظرها.</p></div><div class="calendar-panel"><div class="calendar-form"><input id="eventDate" type="date" min="2027-01-01" max="2027-12-31" aria-label="تاريخ الموعد"><input id="eventName" type="text" maxlength="70" placeholder="اسم الموعد أو الفعالية" aria-label="اسم الموعد"><button class="btn small" id="addEvent" type="button">أضيفي الموعد</button></div><div class="calendar-list" id="calendarList"></div><div class="calendar-actions"><button class="btn ghost small" id="shareEvents" type="button">جهّزي نسخة للمشاركة</button></div><textarea id="eventsExportText" readonly hidden aria-label="نص المواعيد للمشاركة"></textarea><p class="calendar-note" id="calendarStatus" aria-live="polite">المواعيد محفوظة في هذا المتصفح. للمشاركة بين جهازين، انسخي النص وأرسليه للشخص الثاني.</p></div></section>
+
+<section class="section" id="games"><div class="section-head"><div class="eyebrow">PLAY A LITTLE</div><h2 class="section-title">وقت اللعب يا سما</h2><p>خمس ألعاب صغيرة وتحديات لطيفة لسنة 2027.</p></div>
         <div class="game-grid">
           <article class="game"><h3>1. صيدي القلوب</h3><p>عندك 20 ثانية. اجمعي أكبر عدد من القلوب!</p><div style="display:flex;justify-content:space-between;color:var(--gold);font-size:12px"><span>الوقت: <b id="heartTime">20</b></span><span>النتيجة: <b id="heartScore">0</b></span></div><div class="arena" id="heartArena"><span style="position:absolute;inset:40% 0;text-align:center;color:#cdb6c8;font-size:12px">ابدئي التحدي حتى تطلع القلوب</span></div><button class="btn small" id="heartStart" type="button">ابدئي التحدي</button><div class="game-status" id="heartStatus" aria-live="polite"></div></article>
           <article class="game"><h3>2. لعبة الذاكرة</h3><p>اقلبي البطاقات واكتشفي الأزواج المتشابهة.</p><div style="display:flex;justify-content:space-between;color:var(--gold);font-size:12px"><span>المحاولات: <b id="moves">0</b></span><span>الأزواج: <b id="pairs">0/4</b></span></div><div class="memory-board" id="memoryGame" style="margin-top:10px"></div><button class="btn small" id="memoryReset" type="button">خلط البطاقات</button><div class="game-status" id="memoryStatus" aria-live="polite"></div></article>
@@ -268,6 +317,7 @@ button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-vi
     </div>
   </div>
 </section>
+<div class="year-cinema" id="yearCinema" role="dialog" aria-modal="true" aria-labelledby="cinemaTitle" tabindex="-1"><div class="cinema-card" id="cinemaCard"><button class="cinema-close" id="cinemaClose" type="button" aria-label="إغلاق السينما">×</button><div class="cinema-progress" id="cinemaProgress">2027 · 01 / 12</div><h3 id="cinemaTitle">يناير</h3><img id="cinemaImage" alt="صورة ذكرى الشهر" hidden><p id="cinemaText">هذه الصفحة تنتظر أول ذكرى.</p><div class="cinema-controls"><button id="cinemaPrev" type="button">السابق</button><button id="cinemaPlayPause" type="button">تشغيل تلقائي</button><button id="cinemaNext" type="button">التالي</button></div></div></div>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة"><button class="light-close" id="lightClose" type="button" aria-label="إغلاق">×</button><img id="lightImage" alt="ذكرى من الألبوم"></div>
 <script>
 (function(){
@@ -279,7 +329,7 @@ function showStage(number){stages.forEach(function(stage,index){var active=index
 function petals(count){if(reduceMotion)return;var layer=$("ambient");for(var i=0;i<count;i++){var p=document.createElement("span");p.className="petal";p.textContent=["🌸","♡","✦","🌹"][i%4];p.style.left=Math.random()*100+"%";p.style.animationDuration=(4+Math.random()*4)+"s";p.style.animationDelay=Math.random()*1.1+"s";layer.appendChild(p);window.setTimeout(function(node){node.remove();},8500,p);}}
 var audioContext=null,musicTimer=null,noteIndex=0,playing=false,melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
 function playTone(freq){if(!audioContext)return;var osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audioContext.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.62);osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.65);}
-function toggleMusic(){var AC=window.AudioContext||window.webkitAudioContext;if(!audioContext){if(!AC)return;audioContext=new AC();}if(audioContext.state==="suspended")audioContext.resume();if(playing){window.clearInterval(musicTimer);playing=false;}else{playing=true;playTone(melody[noteIndex++%melody.length]);musicTimer=window.setInterval(function(){playTone(melody[noteIndex++%melody.length]);},690);}["sound1","sound2","sound3","musicToggle"].forEach(function(id){var b=$(id);if(b)b.textContent=playing?"Ⅱ":"♫";});}
+function toggleMusic(){var AC=window.AudioContext||window.webkitAudioContext;if(!audioContext){if(!AC)return;audioContext=new AC();}if(audioContext.state==="suspended")audioContext.resume();if(playing){window.clearInterval(musicTimer);playing=false;}else{playing=true;playTone(melody[noteIndex++%melody.length]);musicTimer=window.setInterval(function(){playTone(melody[noteIndex++%melody.length]);},690);}["sound1","sound2","sound3","musicToggle"].forEach(function(id){var b=$(id);if(b)b.textContent=playing?"Ⅱ":"♫";});var disc=$("cdDisc");if(disc)disc.classList.toggle("spinning",playing);var cdStatus=$("cdStatus");if(cdStatus&&!$("newYearAudio").getAttribute("src"))cdStatus.textContent=playing?"اللحن التجريبي المدمج يعمل الآن.":"اللحن التجريبي متوقف."; }
 ["sound1","sound2","sound3","musicToggle"].forEach(function(id){var b=$(id);if(b)b.addEventListener("click",toggleMusic);});
 var foundStars=new Set();
 $("starMap").addEventListener("click",function(e){var star=e.target.closest("[data-star]");if(!star)return;var id=star.getAttribute("data-star");if(foundStars.has(id))return;foundStars.add(id);star.classList.add("found");petals(5);$("starHint").textContent="جمعتِ "+foundStars.size+" من 3 نجوم"+(foundStars.size>=3?" — انفتحت لكِ الدعوة ✨":" — بقيت نجوم قليلة.");if(foundStars.size>=3){$("enterCode").disabled=false;$("enterCode").textContent="افتحي الدعوة السرّية ✦";}});
@@ -317,7 +367,118 @@ function launchCelebration(){
  for(var i=0;i<34;i++){var p=document.createElement("span");p.className="year-spark";p.textContent=symbols[i%symbols.length];p.style.left=Math.random()*100+"%";p.style.top=(35+Math.random()*45)+"%";p.style.setProperty("--drift",((Math.random()-.5)*140)+"px");p.style.animationDelay=(Math.random()*.55)+"s";layer.appendChild(p);window.setTimeout(function(node){node.remove();},2600,p);}
 }
 $("fireworksBtn").addEventListener("click",launchCelebration);
-\nvar canvas=$("sky"),ctx=null,stars=[];try{ctx=canvas.getContext("2d");}catch(err){ctx=null;}
+
+
+/* Additional 2027 features: local media previews, twelve-month yearbook, cinema and calendar. */
+(function(){
+ var secretButton=$("openSecretLetter"),secretBody=$("secretLetterBody");
+ if(secretButton&&secretBody)secretButton.addEventListener("click",function(){secretBody.hidden=!secretBody.hidden;secretButton.textContent=secretBody.hidden?"افتحي الظرف":"أغلقي الرسالة";if(!secretBody.hidden)secretBody.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"nearest"});});
+
+ function bindLocalMedia(inputId,mediaId,statusId,kind){
+  var input=$(inputId),media=$(mediaId),status=$(statusId);if(!input||!media||!status)return;
+  input.addEventListener("change",function(){
+   var file=input.files&&input.files[0];if(!file)return;
+   var typeOk=kind==="video"?(file.type.indexOf("video/")===0||/\.(mp4|webm|mov|m4v)$/i.test(file.name)):(file.type.indexOf("audio/")===0||/\.(mp3|m4a|ogg|wav|aac|webm)$/i.test(file.name));
+   if(!typeOk){status.textContent="نوع الملف غير مناسب. اختاري ملف "+(kind==="video"?"فيديو":"صوت")+".";input.value="";return;}
+   if(file.size>120*1024*1024){status.textContent="حجم الملف أكبر من 120 ميغابايت؛ اختاري نسخة أصغر.";input.value="";return;}
+   if(!window.URL||!URL.createObjectURL){status.textContent="المتصفح لا يدعم المعاينة المحلية لهذا الملف.";return;}
+   var old=media.getAttribute("data-local-url");if(old)URL.revokeObjectURL(old);
+   var url=URL.createObjectURL(file);media.src=url;media.setAttribute("data-local-url",url);media.hidden=false;media.load();
+   status.textContent="تم تجهيز "+file.name+" للمعاينة على هذا الجهاز.";
+  });
+ }
+ bindLocalMedia("letterVideoFile","letterVideo","letterVideoStatus","video");
+ bindLocalMedia("memoryVideoFile","memoryVideo","memoryVideoStatus","video");
+ bindLocalMedia("newYearVideoFile","newYearVideo","newYearVideoStatus","video");
+ bindLocalMedia("voiceAudioFile","voiceAudio","voiceAudioStatus","audio");
+ bindLocalMedia("newYearAudioFile","newYearAudio","cdStatus","audio");
+
+ var voice=$("voiceAudio"),voiceCard=$("voiceCard"),voiceWave=$("voiceWave");
+ if(voiceWave){for(var wi=0;wi<34;wi++){var bar=document.createElement("span");bar.style.setProperty("--bar",(7+Math.round(Math.abs(Math.sin(wi*2.31))*30))+"px");bar.style.setProperty("--delay",(wi%9)*-.09+"s");voiceWave.appendChild(bar);}}
+ if(voice&&voiceCard){voice.addEventListener("play",function(){voiceCard.classList.add("playing");});["pause","ended"].forEach(function(evt){voice.addEventListener(evt,function(){voiceCard.classList.remove("playing");});});}
+
+ var cdAudio=$("newYearAudio"),cdDisc=$("cdDisc"),cdPlay=$("cdPlay"),cdStatus=$("cdStatus");
+ function syncCd(){if(cdDisc&&cdAudio)cdDisc.classList.toggle("spinning",!cdAudio.paused&&!cdAudio.ended);}
+ if(cdAudio){["play","pause","ended"].forEach(function(evt){cdAudio.addEventListener(evt,syncCd);});}
+ if(cdPlay)cdPlay.addEventListener("click",function(){
+  if(cdAudio&&cdAudio.getAttribute("src")){
+   if(cdAudio.paused){var p=cdAudio.play();if(p&&p.catch)p.catch(function(){if(cdStatus)cdStatus.textContent="اضغطي تشغيل من مشغل الصوت للسماح بالاستماع.";});}else cdAudio.pause();
+  }else{if(typeof toggleMusic==="function")toggleMusic();if(cdStatus)cdStatus.textContent=playing?"اللحن التجريبي المدمج يعمل — اختاري ملف الأغنية الأصلية لتشغيلها هنا.":"اللحن التجريبي متوقف.";}
+ });
+
+ var monthNames=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+ var yearbookKey="samaYearbook2027",yearbook=[];
+ try{yearbook=JSON.parse(localStorage.getItem(yearbookKey)||"[]");if(!Array.isArray(yearbook))yearbook=[];}catch(err){yearbook=[];}
+ for(var yi=0;yi<12;yi++)if(!yearbook[yi]||typeof yearbook[yi]!=="object")yearbook[yi]={note:"",photo:""};
+ function saveYearbook(){try{localStorage.setItem(yearbookKey,JSON.stringify(yearbook));return true;}catch(err){return false;}}
+ var grid=$("monthGrid"),cinema=$("yearCinema"),cinemaIndex=0,cinemaTimer=null;
+ function showMonth(index){
+  cinemaIndex=(index+12)%12;var item=yearbook[cinemaIndex]||{};
+  $("cinemaTitle").textContent=monthNames[cinemaIndex]+" 2027";$("cinemaProgress").textContent="2027 · "+String(cinemaIndex+1).padStart(2,"0")+" / 12";
+  $("cinemaText").textContent=(item.note||"هذه الصفحة تنتظر أول ذكرى من "+monthNames[cinemaIndex]+".");
+  var image=$("cinemaImage");if(item.photo){image.src=item.photo;image.hidden=false;}else{image.removeAttribute("src");image.hidden=true;}
+  var card=$("cinemaCard");if(card){card.classList.remove("changing");window.setTimeout(function(){card.classList.add("changing");},15);}
+ }
+ function stopCinema(){if(cinemaTimer){window.clearInterval(cinemaTimer);cinemaTimer=null;}var b=$("cinemaPlayPause");if(b)b.textContent="تشغيل تلقائي";}
+ function openCinema(index,auto){if(!cinema)return;showMonth(index);cinema.classList.add("show");cinema.setAttribute("aria-hidden","false");cinema.focus();if(auto)startCinema();else stopCinema();}
+ function nextCinema(){showMonth((cinemaIndex+1)%12);}
+ function startCinema(){stopCinema();var b=$("cinemaPlayPause");if(b)b.textContent="إيقاف العرض";cinemaTimer=window.setInterval(function(){if(cinemaIndex>=11){stopCinema();return;}showMonth(cinemaIndex+1);},4200);}
+ function closeCinema(){if(!cinema)return;stopCinema();cinema.classList.remove("show");cinema.setAttribute("aria-hidden","true");}
+ function renderYearbook(){
+  if(!grid)return;grid.innerHTML="";
+  monthNames.forEach(function(name,index){
+   var item=yearbook[index]||{note:"",photo:""},card=document.createElement("article");card.className="month-card";
+   var head=document.createElement("div");head.className="month-head";var title=document.createElement("strong");title.textContent=name;
+   var open=document.createElement("button");open.type="button";open.className="month-open";open.textContent="عرض سينمائي";open.addEventListener("click",function(){openCinema(index,false);});
+   head.appendChild(title);head.appendChild(open);card.appendChild(head);
+   var note=document.createElement("textarea");note.maxLength=260;note.placeholder="اكتبي أجمل شيء صار في "+name+"…";note.value=item.note||"";
+   var photo=document.createElement("input");photo.type="file";photo.accept="image/*";photo.setAttribute("aria-label","صورة ذكرى شهر "+name);
+   var preview=document.createElement("img");preview.alt="صورة ذكرى "+name;preview.hidden=!item.photo;if(item.photo)preview.src=item.photo;
+   var save=document.createElement("button");save.type="button";save.className="month-save";save.textContent="حفظ الذكرى";
+   var status=document.createElement("small");status.className="month-status";
+   photo.addEventListener("change",function(){
+    var file=photo.files&&photo.files[0];if(!file)return;if(file.type.indexOf("image/")!==0){status.textContent="اختاري صورة فقط.";photo.value="";return;}if(file.size>15*1024*1024){status.textContent="الصورة كبيرة؛ اختاري صورة أصغر.";photo.value="";return;}
+    var reader=new FileReader();reader.onload=function(){var img=new Image();img.onload=function(){var scale=Math.min(1,520/Math.max(img.width,img.height)),canvasEl=document.createElement("canvas");canvasEl.width=Math.max(1,Math.round(img.width*scale));canvasEl.height=Math.max(1,Math.round(img.height*scale));var c=canvasEl.getContext("2d");if(!c){status.textContent="تعذرت معالجة الصورة في هذا المتصفح.";return;}c.drawImage(img,0,0,canvasEl.width,canvasEl.height);yearbook[index].photo=canvasEl.toDataURL("image/jpeg",.58);preview.src=yearbook[index].photo;preview.hidden=false;status.textContent="الصورة جاهزة؛ اضغطي حفظ الذكرى.";};img.onerror=function(){status.textContent="تعذر فتح الصورة المختارة.";};img.src=reader.result;};reader.onerror=function(){status.textContent="تعذر قراءة الصورة.";};reader.readAsDataURL(file);
+   });
+   save.addEventListener("click",function(){yearbook[index].note=note.value.trim();if(saveYearbook())status.textContent="انحفظت ذكرى "+name+" على هذا الجهاز ♥";else status.textContent="مساحة المتصفح ممتلئة؛ جربي صورة أصغر.";});
+   card.appendChild(note);card.appendChild(photo);card.appendChild(preview);card.appendChild(save);card.appendChild(status);grid.appendChild(card);
+  });
+ }
+ renderYearbook();
+ if($("playYearFilm"))$("playYearFilm").addEventListener("click",function(){openCinema(0,true);});
+ if($("cinemaNext"))$("cinemaNext").addEventListener("click",nextCinema);
+ if($("cinemaPrev"))$("cinemaPrev").addEventListener("click",function(){showMonth(cinemaIndex-1);});
+ if($("cinemaClose"))$("cinemaClose").addEventListener("click",closeCinema);
+ if($("cinemaPlayPause"))$("cinemaPlayPause").addEventListener("click",function(){if(cinemaTimer)stopCinema();else startCinema();});
+ if(cinema)cinema.addEventListener("click",function(e){if(e.target===cinema)closeCinema();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cinema&&cinema.classList.contains("show"))closeCinema();});
+
+ var eventKey="samaEvents2027",events=[];
+ try{events=JSON.parse(localStorage.getItem(eventKey)||"[]");if(!Array.isArray(events))events=[];}catch(err){events=[];}
+ function storeEvents(){try{localStorage.setItem(eventKey,JSON.stringify(events));return true;}catch(err){return false;}}
+ function renderEvents(){
+  var list=$("calendarList");if(!list)return;list.innerHTML="";events.sort(function(a,b){return a.date.localeCompare(b.date);});
+  if(!events.length){var empty=document.createElement("p");empty.className="calendar-note";empty.textContent="ما عندكم مواعيد محفوظة بعد. أول موعد ينتظر اختياركم.";list.appendChild(empty);return;}
+  events.forEach(function(item,index){var row=document.createElement("div");row.className="calendar-event";var label=document.createElement("span"),date=document.createElement("small"),name=document.createElement("b");date.textContent=item.date;name.textContent=item.name;label.appendChild(date);label.appendChild(name);var remove=document.createElement("button");remove.type="button";remove.textContent="حذف";remove.setAttribute("data-remove-event",String(index));row.appendChild(label);row.appendChild(remove);list.appendChild(row);});
+ }
+ renderEvents();
+ if($("addEvent"))$("addEvent").addEventListener("click",function(){
+  var date=$("eventDate").value,name=$("eventName").value.trim();if(!date||!name){$("calendarStatus").textContent="اختاري تاريخاً واكتبي اسم الموعد أولاً.";return;}
+  if(date<"2027-01-01"||date>"2027-12-31"){$("calendarStatus").textContent="اختاري تاريخاً ضمن سنة 2027.";return;}
+  events.push({date:date,name:name});if(!storeEvents()){$("calendarStatus").textContent="تعذر حفظ الموعد في مساحة المتصفح.";return;}
+  $("eventDate").value="";$("eventName").value="";renderEvents();$("calendarStatus").textContent="انضاف الموعد إلى تقويم 2027 على هذا الجهاز ♥";
+ });
+ if($("calendarList"))$("calendarList").addEventListener("click",function(e){var b=e.target.closest("[data-remove-event]");if(!b)return;events.splice(Number(b.getAttribute("data-remove-event")),1);storeEvents();renderEvents();});
+ if($("shareEvents"))$("shareEvents").addEventListener("click",function(){
+  var content=events.length?("مواعيدنا في 2027\n"+events.map(function(ev){return ev.date+" — "+ev.name;}).join("\n")):"ما عندنا مواعيد مسجلة في تقويم 2027 بعد.";
+  var area=$("eventsExportText");area.value=content;area.hidden=false;area.focus();area.select();
+  var status=$("calendarStatus");status.textContent="النص جاهز للنسخ والإرسال. المواعيد الأصلية ما زالت محفوظة في هذا المتصفح.";
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(content).then(function(){status.textContent="تم نسخ نسخة المواعيد للمشاركة ♥";}).catch(function(){status.textContent="النص محدد وجاهز للنسخ والمشاركة.";});
+ });
+ var yearStatus=$("yearbookStatus");if(yearStatus)yearStatus.textContent="كل شهر له صفحة خاصة. الحفظ محلي في هذا المتصفح، والصور تُضغط تلقائياً لتقليل المساحة.";
+})();
+
+var canvas=$("sky"),ctx=null,stars=[];try{ctx=canvas.getContext("2d");}catch(err){ctx=null;}
 function resizeSky(){if(!ctx)return;var dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=[];for(var i=0;i<105;i++)stars.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.35+Math.random()*1.35,a:.18+Math.random()*.72,step:.001+Math.random()*.004});}
 function drawSky(){if(!ctx)return;ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(function(st){st.a+=st.step;if(st.a>.95||st.a<.2)st.step*=-1;ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fillStyle="rgba(255,230,218,"+st.a+")";ctx.fill();});if(!reduceMotion)requestAnimationFrame(drawSky);}
 if(ctx){resizeSky();window.addEventListener("resize",resizeSky);if(!reduceMotion)requestAnimationFrame(drawSky);else drawSky();}
